@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
+from scipy.optimize import minimize
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import s3_config as cfg
@@ -83,15 +84,68 @@ def compute_n400_extrapolation(npz_path: Path) -> dict[str, float] | None:
         return eval_s3.compute_tail_metrics(r_all, p_all, r_li, p_li)
 
 
+def fit_bounded_convex_ridge_stacking(
+    preds_li: list[np.ndarray],
+    ref_li: np.ndarray,
+    preds_all: list[np.ndarray],
+    ref_all: np.ndarray,
+    l2_lambda: float,
+    min_weight: float = 0.0,
+    gamma_all: float = 0.2,
+) -> np.ndarray:
+    """Solve simplex Convex Ridge Stacking with optional minimum per-member weight floor."""
+    k = len(preds_li)
+    if k == 1:
+        return np.array([1.0], dtype=np.float64)
+
+    err_li = np.vstack([(p - ref_li).ravel() for p in preds_li]).astype(np.float64)
+    cov_li = (err_li @ err_li.T) / err_li.shape[1]
+
+    err_all = np.vstack([(p - ref_all).ravel() for p in preds_all]).astype(np.float64)
+    cov_all = (err_all @ err_all.T) / err_all.shape[1]
+
+    gram = cov_li + gamma_all * cov_all
+    trace_scale = float(np.mean(np.diag(gram)))
+    reg_scale = l2_lambda * max(trace_scale, 1e-8)
+    w0 = np.full(k, 1.0 / k, dtype=np.float64)
+    lb = min(max(float(min_weight), 0.0), 1.0 / k - 1e-6)
+
+    def obj(w: np.ndarray) -> float:
+        diff = w - w0
+        return float(w @ gram @ w + reg_scale * (diff @ diff))
+
+    def grad(w: np.ndarray) -> np.ndarray:
+        return 2.0 * (gram @ w) + 2.0 * reg_scale * (w - w0)
+
+    res = minimize(
+        obj,
+        w0.copy(),
+        jac=grad,
+        method="SLSQP",
+        bounds=[(lb, 1.0)] * k,
+        constraints={"type": "eq", "fun": lambda w: float(np.sum(w) - 1.0)},
+        options={"ftol": 1e-12, "maxiter": 500},
+    )
+    w = np.clip(np.asarray(res.x if res.success else w0, dtype=np.float64), lb, 1.0)
+    if lb > 0.0:
+        rem = np.maximum(w - lb, 0.0)
+        rem_sum = float(np.sum(rem))
+        w = lb + (1.0 - k * lb) * (rem / rem_sum) if rem_sum > 1e-12 else w0.copy()
+    else:
+        w_sum = float(np.sum(w))
+        w = w / w_sum if w_sum > 1e-12 else w0.copy()
+    return w
+
+
 def oof_energy_stratified_cv(
     preds_li: list[np.ndarray],
     ref_li: np.ndarray,
     preds_all: list[np.ndarray],
     ref_all: np.ndarray,
     n_folds: int = 5,
+    min_weight: float = 0.0,
 ) -> dict[str, Any]:
     """Energy-Stratified 5-Fold Grouped CV returning strict Out-of-Fold (OOF) metrics & final weights."""
-    stack_mod = _load_mod("v2_stack_mod", cfg.SCRIPTS_ROOT / "11_convex_stacking.py")
     eval_s3 = _load_mod("s3_eval_mod", cfg.S3_SCRIPTS_DIR / "s3_03_eval_ft_offline.py")
     lambdas = (1e-4, 1e-3, 1e-2, 1e-1, 0.5, 1.0)
 
@@ -114,12 +168,13 @@ def oof_energy_stratified_cv(
             tr_all = np.ones(n_all, dtype=bool)
             tr_all[v_all] = False
 
-            w_fold = stack_mod.fit_convex_ridge_stacking(
+            w_fold = fit_bounded_convex_ridge_stacking(
                 [p[tr_li] for p in preds_li],
                 ref_li[tr_li],
                 [p[tr_all] for p in preds_all],
                 ref_all[tr_all],
                 l2_lambda=lam,
+                min_weight=min_weight,
             )
             for mi, wi in enumerate(w_fold):
                 oof_li[v_li] += wi * preds_li[mi][v_li]
@@ -133,13 +188,16 @@ def oof_energy_stratified_cv(
             best_oof_all = oof_all
 
     assert best_oof_li is not None and best_oof_all is not None
-    w_final = stack_mod.fit_convex_ridge_stacking(preds_li, ref_li, preds_all, ref_all, l2_lambda=best_lam)
+    w_final = fit_bounded_convex_ridge_stacking(
+        preds_li, ref_li, preds_all, ref_all, l2_lambda=best_lam, min_weight=min_weight
+    )
     n_eff = float(1.0 / np.sum(w_final ** 2))
     oof_metrics = eval_s3.compute_tail_metrics(ref_all, best_oof_all, ref_li, best_oof_li)
     return {
         "weights": w_final.tolist(),
         "n_eff": n_eff,
         "ridge_lambda": best_lam,
+        "min_weight_floor": min_weight,
         "oof_metrics": oof_metrics,
         "oof_pred_li": best_oof_li,
         "oof_pred_all": best_oof_all,
@@ -149,6 +207,12 @@ def oof_energy_stratified_cv(
 def main() -> None:
     parser = argparse.ArgumentParser(description="Stage 3 4-funnel selection & Pareto stacking.")
     parser.add_argument("--out-json", type=Path, default=cfg.S3_RUNS_DIR / "stacking" / "s3_stacking_summary.json")
+    parser.add_argument(
+        "--min-member-weight",
+        type=float,
+        default=0.15,
+        help="Minimum weight lower bound per member in Convex Ridge Stacking (default: 0.15).",
+    )
     args = parser.parse_args()
 
     cfg.ensure_s3_dirs()
@@ -199,11 +263,21 @@ def main() -> None:
         best_k: dict[str, Any] | None = None
         for sub in itertools.combinations(online_pool, k):
             sub_list = list(sub)
+            p_li = [lgps_recs[t]["pred_li"] for t in sub_list]
+            p_all = [lgps_recs[t]["pred_all"] for t in sub_list]
             cv_res = oof_energy_stratified_cv(
-                [lgps_recs[t]["pred_li"] for t in sub_list],
+                p_li,
                 ref_li_lgps,
-                [lgps_recs[t]["pred_all"] for t in sub_list],
+                p_all,
                 ref_all_lgps,
+                min_weight=args.min_member_weight,
+            )
+            cv_free = oof_energy_stratified_cv(
+                p_li,
+                ref_li_lgps,
+                p_all,
+                ref_all_lgps,
+                min_weight=0.0,
             )
             entry = {
                 "models": sub_list,
@@ -211,6 +285,12 @@ def main() -> None:
                 "n_eff": round(cv_res["n_eff"], 3),
                 "ridge_lambda": cv_res["ridge_lambda"],
                 **cv_res["oof_metrics"],
+                "unconstrained_ref": {
+                    "weights": {t: round(w, 4) for t, w in zip(sub_list, cv_free["weights"])},
+                    "n_eff": round(cv_free["n_eff"], 3),
+                    "rmse_li": cv_free["oof_metrics"]["rmse_li"],
+                    "p99_err": cv_free["oof_metrics"]["p99_err"],
+                },
             }
             if best_k is None or entry["rmse_li"] < best_k["rmse_li"]:
                 best_k = entry
@@ -225,6 +305,7 @@ def main() -> None:
             ref_li_lgps,
             [lgps_recs[t]["pred_all"] for t in offline_pool],
             ref_all_lgps,
+            min_weight=args.min_member_weight,
         )
         combo_results["offline_all_arch_oof"] = {
             "models": offline_pool,
@@ -242,7 +323,7 @@ def main() -> None:
         rmse_gain = (b2["rmse_li"] - b3["rmse_li"]) / max(b2["rmse_li"], 1e-6)
         p99_gain = (b2["p99_err"] - b3["p99_err"]) / max(b2["p99_err"], 1e-6)
         min_w3 = min(b3["weights"].values())
-        if (rmse_gain >= 0.03 or p99_gain >= 0.05) and min_w3 >= 0.10:
+        if (rmse_gain >= 0.03 or p99_gain >= 0.05) and min_w3 >= args.min_member_weight:
             chosen_md_key = "best_3model_oof"
             pareto_reason = f"3-model selected (rmse_gain={rmse_gain*100:.1f}%, p99_gain={p99_gain*100:.1f}%, min_w={min_w3:.2f})"
         else:
@@ -284,6 +365,7 @@ def main() -> None:
             pass
 
     payload = {
+        "min_member_weight_floor": args.min_member_weight,
         "selected_per_arch_on_val_qbc": selected_tags,
         "best_single_online": {"tag": best_single_tag, **best_single_m},
         "combinations": combo_results,
@@ -298,7 +380,7 @@ def main() -> None:
     out_json.write_text(json.dumps(payload, indent=2), encoding="utf-8")
 
     print(f"[S3-STACK] BestSingle({best_single_tag}): RMSE_Li={best_single_m['rmse_li']:.2f} | P99={best_single_m['p99_err']:.1f} | Max={best_single_m['max_err']:.1f}")
-    print(f"[S3-STACK] ChosenMD({chosen_md_key}): RMSE_Li={chosen_comm['rmse_li']:.2f} | P99={chosen_comm['p99_err']:.1f} | N_eff={chosen_comm['n_eff']:.2f} | W={chosen_comm['weights']}")
+    print(f"[S3-STACK] ChosenMD({chosen_md_key}, floor={args.min_member_weight:.2f}): RMSE_Li={chosen_comm['rmse_li']:.2f} | P99={chosen_comm['p99_err']:.1f} | N_eff={chosen_comm['n_eff']:.2f} | W={chosen_comm['weights']}")
     print(f"[S3-TAIL ] Reduction vs BestSingle: {tail_reduction_pct}")
     print(f"[S3-OUT  ] saved -> {out_json}")
 
