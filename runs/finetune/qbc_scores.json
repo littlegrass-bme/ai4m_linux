@@ -1,0 +1,36 @@
+{
+  "pool_size": 6400,
+  "n_select": 150,
+  "models": [
+    "orb_v3",
+    "mace_mpa0"
+  ],
+  "elapsed_sec": 821.7362392420036,
+  "peak_vram_mib": 1626.2841796875,
+  "strategies": {
+    "random": {
+      "mean_sigma_li_mev_a": 31.344436359405517,
+      "mean_sigma_all_mev_a": 44.62122020721436,
+      "n50_count": 73,
+      "n400_count": 77,
+      "train_path": "/home/ubuntu/mlip_project/data/processed/qbc/train_random.extxyz",
+      "val_path": "/home/ubuntu/mlip_project/data/processed/qbc/val_random.extxyz"
+    },
+    "all_qbc": {
+      "mean_sigma_li_mev_a": 42.91970175425212,
+      "mean_sigma_all_mev_a": 69.39174077351888,
+      "n50_count": 150,
+      "n400_count": 0,
+      "train_path": "/home/ubuntu/mlip_project/data/processed/qbc/train_all_qbc.extxyz",
+      "val_path": "/home/ubuntu/mlip_project/data/processed/qbc/val_all_qbc.extxyz"
+    },
+    "li_qbc": {
+      "mean_sigma_li_mev_a": 47.58146914164225,
+      "mean_sigma_all_mev_a": 61.503943074544274,
+      "n50_count": 134,
+      "n400_count": 16,
+      "train_path": "/home/ubuntu/mlip_project/data/processed/qbc/train_li_qbc.extxyz",
+      "val_path": "/home/ubuntu/mlip_project/data/processed/qbc/val_li_qbc.extxyz"
+    }
+  }
+}
