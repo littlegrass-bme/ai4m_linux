@@ -1,12 +1,12 @@
 # 项目架构、模型台账与基准总览（`PROJECT_STRUCTURE.md`）
 
-本文档统一规范本地 Windows（`F:\大学\大三上\人工智能与材料科学\project`）与远程 Linux 虚拟机（`~/mlip_project`）的三环境分工、#1–#11 模型编号台账、SOTA 与项目目标基准，以及全流程脚本契约与实测台账。
+本文档统一规范本地 Windows（`F:\大学\大三上\人工智能与材料科学\project`）与远程 Linux 虚拟机（`~/mlip_project`）的三环境分工、两代 10 个有效模型（`#1–#5` 与 `#7–#11`）编号台账、SOTA 与项目目标基准，以及全流程脚本契约与实测台账。
 
-### 三环境分工与预训练模型速查（#1–#11）
+### 三环境分工与预训练模型速查（#1–#5 与 #7–#11，共 10 个有效模型）
 
 #### 三套隔离 Conda 环境分工
-- **`mlip_ens`**（Python 3.11 + `PYTHONNOUSERSITE=1`）：V1 基线离线推理、ASE 动力学对照与 Li-QBC 小样本微调环境（`torch=2.6.0+cu124`、`mace=0.3.17`、`chgnet=0.4.2`、`sevenn=0.13.0`、`matgl=4.1.4`、`orb_models=v0.5.5`、`ase=3.30.0`）。
-- **`mlip_ts`**（Python 3.12 + PyTorch 2.6 + CUDA 12.4）：V2 高速主力环境，集成 `torch-sim-atomistic`、`cuequivariance` 算子融合与四大 OMat24 范式模型（`orb-models`、`mace-torch`、`sevenn`、`upet`），执行 4 温度同步 Batch 与 3.0 fs 动力学。
+- **`mlip_ens`**（Python 3.11 + `PYTHONNOUSERSITE=1`）：V1 基线离线推理、ASE 动力学对照与 Li-QBC 小样本微调环境（`torch=2.6.0+cu124`、`mace=0.3.17`、`chgnet=0.4.2`、`sevenn=0.13.0`、`orb_models=v0.5.5`、`ase=3.30.0`）。
+- **`mlip_ts`**（Python 3.12 + PyTorch 2.6 + CUDA 12.4）：V2 高速主力环境，集成 `torch-sim-atomistic`、`cuequivariance` 算子融合与四大 OMat24 范式模型（`orb-models`、`mace-torch`、`sevenn`、`upet`），执行 4 温度同步 Batch 与动力学模拟。
 - **`mattersim2`**（独立保留环境）：`mattersim=1.2.0`，运行 MatterSim-1M / 5M 外部非平衡态对照模型。
 
 #### 模型代号与实际名称速查
@@ -15,7 +15,6 @@
 - **#3 `sevenn_0`** → **SevenNet-0 (`7net-0`)**（NequIP 路线 E(3) 等变图网络，MPtrj，`mlip_ens`）
 - **#4 `chgnet`** → **CHGNet v0.3.0**（轻量三体特征 + 价态感知图网络，MPtrj，`mlip_ens`）
 - **#5 `mattersim_1m`** → **MatterSim-v1.0.0-1M**（宽温压非平衡态图网络，`mattersim2`）
-- **#6 `matgl_m3gnet`** → **M3GNet (`M3GNet-MP-2021.2.8-PES`, `matgl`)**（经典轻量三体图网络对照，`mlip_ens`）
 - **#7 `orb_v3`** → **ORB-v3-conservative (`orb_v3_conservative_inf_omat`)**（非等变扩散去噪图网络保守力版，OMat24，`mlip_ens` / `mlip_ts`）
 - **#8 `mace_omat0`** → **MACE-OMAT-0 (`medium-omat-0`)**（高阶多体 ACE 球谐等变 MPNN，OMat24，`mlip_ts`）
 - **#9 `sevenn_omat`** → **SevenNet-MF-ompa (`7net-mf-ompa`, `modal="omat24"`)**（多保真度 E(3) 张量积等变图网络，OMat24，`mlip_ts`）
@@ -39,9 +38,9 @@
 
 ---
 
-## 二、两代 11 模型统一编号台账（#1–#11）
+## 二、两代 10 个有效模型统一编号台账（#1–#5 与 #7–#11）
 
-> 说明：Gen-1（#1–#6）已完成 LGPS 150 帧零样本基线评估；Gen-2（#7–#11）为 V2 同域四范式主线及外部对照。
+> 说明：V1 共完成 6 个有效评估模型（`#1–#5` 与 `#7`）的 LGPS 150 帧零样本基线评估；两代有效模型池共 10 个（`#1–#5` 与 `#7–#11`），其中 Gen-2（`#7–#11`）为 V2 同域主线及外部对照。
 
 | 编号 | 脚本标识 (`--model`) | 模型名称 | 参数量 | 架构范式与预训练域 | 环境 | 当前状态与实测结果（LGPS 150 帧零样本） |
 |---|---|---|---|---|---|---|
@@ -51,7 +50,6 @@
 | **#3** | `sevenn_0` | SevenNet (`7net-0`) | 0.84 M | E(3) 等变图网络（MPtrj） | `mlip_ens` | **已完成**：`RMSE_Li=100.61 meV/Å`, `slope_Li=0.8697`, `63.4 ms/fr`, `1224.0 MiB` |
 | **#4** | `chgnet` | CHGNet v0.3.0 | 0.41 M | 轻量三体特征 + 价态感知（MPtrj） | `mlip_ens` | **已完成**：`RMSE_Li=183.79 meV/Å`, `slope_Li=0.6590`, `76.1 ms/fr`, `2125.8 MiB` |
 | **#5** | `mattersim_1m` | MatterSim-v1-1M | 1.00 M | 宽温压非平衡态三体不变图网络 | `mattersim2` | **已完成**：`RMSE_Li=96.27 meV/Å`, `slope_Li=1.0060`, `44.8 ms/fr`, `740.5 MiB` |
-| **#6** | `matgl_m3gnet` | M3GNet (`matgl`) | 0.23 M | 经典轻量三体图网络对照（MPF） | `mlip_ens` | 可选补跑（上游接口改动，前 6/7 已满足 V1 基线） |
 | **#7** | `orb_v3` | ORB-v3-conservative | 25.5 M | 扩散去噪图网络保守力版（OMat24） | `mlip_ens` / `mlip_ts` | **V1 已完成**：`RMSE_Li=18.47 meV/Å`, `slope_Li=0.9977`, `96.1 ms/fr`, `1250.4 MiB`（V2 复测 Top10） |
 | **#8** | `mace_omat0` | MACE-OMAT-0 (`medium-omat-0`) | 9.06 M | 高阶多体 ACE 球谐等变 MPNN（OMat24） | `mlip_ts` | **V2 待测**：阶段二由 `10_eval_v2_omat.py` 评估 |
 | **#9** | `sevenn_omat` | SevenNet-MF-ompa (`modal="omat24"`) | 25.7 M | 多保真度 E(3) 张量积等变图网络（OMat24） | `mlip_ts` | **V2 待测**：阶段二由 `10_eval_v2_omat.py` 评估 |
@@ -71,7 +69,7 @@ project/  (远程: ~/mlip_project/)
 │   ├── 多模型平均任务书_v2.md
 │   ├── 项目情况说明.md
 │   └── PROJECT_STRUCTURE.md
-├── scripts/                     # 全流程可复现脚本（按 01..12 顺序编号）
+├── scripts/                     # 全流程可复现脚本（按 01..13 顺序编号）
 ├── data/
 │   ├── raw/                     # 原始未清洗数据（LGPS / FIRE_LLZO / FIRE_LPSCl）
 │   ├── processed/               # lgps_val_150.extxyz, lgps_md_100.cif, c-LLZO/LPSCl 测试集, qbc 训练集
@@ -87,12 +85,12 @@ project/  (远程: ~/mlip_project/)
 
 ---
 
-## 四、全流程脚本契约（`01..12`）
+## 四、全流程脚本契约（`01..13`）
 
 | 脚本编号 | 职责 | 关键输入 | 关键输出与自动判定 | 状态 |
 |---|---|---|---|---|
 | `01_prepare_lgps.py` | 扫描去重、能量分层抽样、2×1×1 扩胞 | `LiGePS-SSE-PBE/*.extxyz` | `lgps_val_150.extxyz`、`lgps_md_100.cif` | 已完成（6550 帧去重） |
-| `02_eval_offline.py` | V1 单模型逐一 `float32` 离线前向推理 | `lgps_val_150.extxyz`、跨材料测试集 | `pred_<model>.npz` | V1 已完成（6/7 模型 + 跨材料） |
+| `02_eval_offline.py` | V1 单模型逐一 `float32` 离线前向推理 | `lgps_val_150.extxyz`、跨材料测试集 | `pred_<model>.npz` | V1 已完成（6 个有效模型 + 跨材料） |
 | `03_analyze_ensemble.py` | V1 排行榜、Li 误差相关性、反方差融合 | `pred_*.npz` | `ensemble_summary.json` | 已完成 |
 | `04_run_md_committee.py` | V1 保守力委员会压测 (`bench`) 与 ASE 4T NVT (`md`) | `lgps_md_100.cif`、`ensemble_summary.json` | `[BENCH-VERDICT]` / `[MD-VERDICT]`、`md_<T>K.traj` | V1 50 ps 对照全部完成 |
 | `05_analyze_diffusion.py` | PBC 解缠绕 MSD、$D(T)$ 与 Arrhenius $E_a$ 拟合 | `md_<T>K.traj`、`diag_<T>K.csv` | `[DIFF-SUM]` / `[DIFF-DT]`、`diffusion_summary.json` | 已完成 V1；兼容 V2 轨迹 |
@@ -102,7 +100,8 @@ project/  (远程: ~/mlip_project/)
 | `09_finetune_mace.py` | 阶段三：Fine-Tune-Then-Ensemble 定向微调 `MACE` 基座与消融评测 | 120 训练 + 30 验证 `.extxyz` | 微调 checkpoint 与消融评测 JSON | 阶段三编写运行 |
 | `10_eval_v2_omat.py` | 阶段二：`mlip_ts` 中 OMat24 四范式模型（#7–#10，+ #11）三材料离线评估与 `RMSE_Li_top10` | LGPS / c-LLZO / $\text{Li}_6\text{PS}_5\text{Cl}$ 测试集 | `runs/offline_eval/v2_pred_*.npz` | **阶段二优先编写运行** |
 | `11_convex_stacking.py` | 阶段二：单纯形约束非负岭回归（Convex Ridge Stacking + Grouped K-Fold）定权与零调参迁移验证 | `v2_pred_*.npz` | `convex_stacking_summary.json`、常权重 $\mathbf{w}^*$ | **阶段二紧接运行** |
-| `12_run_md_torchsim.py` | 阶段二：1300 K NVE 3.0 fs 守恒门禁 + TorchSim 4 温度同步 Batch 跑 LGPS 与 c-LLZO 100–200 ps MD | 初始超胞 + `convex_stacking_summary.json` | NVE 校验报告、V2 四温区轨迹与 `diag_<T>K.csv` | **阶段二通宵执行** |
+| `12_run_md_torchsim.py` | 阶段二：1300 K NVE 守恒门禁 + TorchSim 4 温度同步 Batch 跑 LGPS 与 c-LLZO 100–200 ps MD | 初始超胞 + `convex_stacking_summary.json` | NVE 校验报告、V2 四温区轨迹与 `diag_<T>K.csv` | **阶段二运行中** |
+| `13_bench_torchsim.py` | 阶段二：TorchSim 剔除冷启动的短时吞吐与多副本显存压测 | 初始超胞与候选委员会配置 | 稳态吞吐（steps/s）与多副本峰值显存实测 | **阶段二压测脚本** |
 
 ---
 
