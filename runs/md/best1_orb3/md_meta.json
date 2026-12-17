@@ -1,0 +1,59 @@
+{
+  "tag": "best1_orb3",
+  "models": [
+    "orb_v3"
+  ],
+  "weights": [
+    1.0
+  ],
+  "dt_fs": 2.0,
+  "steps": 25000,
+  "interval": 25,
+  "peak_vram_mib": 394.2001953125,
+  "runs": [
+    {
+      "temp_k": 700,
+      "status": "PASS",
+      "fail_reason": "",
+      "steps_done": 25000,
+      "temp_mean": 703.2218305299007,
+      "temp_std": 56.80232336235826,
+      "sigma_li_mean": 0.0,
+      "ms_per_step": 26.806521162800493,
+      "elapsed_sec": 670.1630266859866
+    },
+    {
+      "temp_k": 900,
+      "status": "PASS",
+      "fail_reason": "",
+      "steps_done": 25000,
+      "temp_mean": 900.1526573878847,
+      "temp_std": 76.33546142883188,
+      "sigma_li_mean": 0.0,
+      "ms_per_step": 26.480981903839858,
+      "elapsed_sec": 662.0245461590093
+    },
+    {
+      "temp_k": 1100,
+      "status": "PASS",
+      "fail_reason": "",
+      "steps_done": 25000,
+      "temp_mean": 1100.0205174138143,
+      "temp_std": 88.17151612645124,
+      "sigma_li_mean": 0.0,
+      "ms_per_step": 26.48882776835992,
+      "elapsed_sec": 662.2206927770021
+    },
+    {
+      "temp_k": 1300,
+      "status": "PASS",
+      "fail_reason": "",
+      "steps_done": 25000,
+      "temp_mean": 1297.2447547818788,
+      "temp_std": 110.34003319108959,
+      "sigma_li_mean": 0.0,
+      "ms_per_step": 24.94137871064013,
+      "elapsed_sec": 623.5344666449964
+    }
+  ]
+}
