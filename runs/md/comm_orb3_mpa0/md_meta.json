@@ -1,0 +1,61 @@
+{
+  "tag": "comm_orb3_mpa0",
+  "models": [
+    "orb_v3",
+    "mace_mpa0"
+  ],
+  "weights": [
+    0.939,
+    0.061
+  ],
+  "dt_fs": 2.0,
+  "steps": 25000,
+  "interval": 25,
+  "peak_vram_mib": 523.634765625,
+  "runs": [
+    {
+      "temp_k": 700,
+      "status": "PASS",
+      "fail_reason": "",
+      "steps_done": 25000,
+      "temp_mean": 706.2352801419604,
+      "temp_std": 56.6892585656232,
+      "sigma_li_mean": 22.438587090026548,
+      "ms_per_step": 64.4477295662003,
+      "elapsed_sec": 1611.1932365910034
+    },
+    {
+      "temp_k": 900,
+      "status": "PASS",
+      "fail_reason": "",
+      "steps_done": 25000,
+      "temp_mean": 900.0580161962957,
+      "temp_std": 76.75998870900061,
+      "sigma_li_mean": 25.83623870071082,
+      "ms_per_step": 66.36012279172022,
+      "elapsed_sec": 1659.003068473001
+    },
+    {
+      "temp_k": 1100,
+      "status": "PASS",
+      "fail_reason": "",
+      "steps_done": 25000,
+      "temp_mean": 1112.0252265197446,
+      "temp_std": 91.30091766548482,
+      "sigma_li_mean": 28.92065517337313,
+      "ms_per_step": 73.79933671384002,
+      "elapsed_sec": 1844.9834162440093
+    },
+    {
+      "temp_k": 1300,
+      "status": "PASS",
+      "fail_reason": "",
+      "steps_done": 25000,
+      "temp_mean": 1305.8501881730713,
+      "temp_std": 107.86170636645956,
+      "sigma_li_mean": 33.48279900808217,
+      "ms_per_step": 65.86881304136013,
+      "elapsed_sec": 1646.7203248169972
+    }
+  ]
+}
