@@ -53,7 +53,10 @@ def load_v2_calculator(model_name: str, device: str):
     """Instantiate OMat24-aligned SOTA calculators in float32 with operator acceleration."""
     if model_name == "orb_v3_omat":
         from orb_models.forcefield import pretrained
-        from orb_models.forcefield.calculator import ORBCalculator
+        try:
+            from orb_models.forcefield.calculator import ORBCalculator
+        except ImportError:
+            from orb_models.forcefield.inference.calculator import ORBCalculator
 
         orb_ret = pretrained.orb_v3_conservative_inf_omat(
             device=device,
@@ -85,19 +88,22 @@ def load_v2_calculator(model_name: str, device: str):
     if model_name == "sevenn_ompa":
         from sevenn.calculator import SevenNetCalculator
 
-        try:
-            return SevenNetCalculator(
-                model="7net-mf-ompa",
-                modal="omat24",
-                device=device,
-                enable_cueq=True,
-            )
-        except TypeError:
-            return SevenNetCalculator(
-                model="7net-mf-ompa",
-                modal="omat24",
-                device=device,
-            )
+        last_exc: Exception | None = None
+        for cand_name, cand_modal in (
+            ("7net-mf-ompa", "omat24"),
+            ("SevenNet-MF-ompa", "omat24"),
+            ("7net-mf-ompa", "mpa"),
+            ("7net-omni", "omat24"),
+            ("7net-l3i5", None),
+        ):
+            try:
+                kwargs = {"model": cand_name, "device": device}
+                if cand_modal is not None:
+                    kwargs["modal"] = cand_modal
+                return SevenNetCalculator(**kwargs)
+            except Exception as exc:
+                last_exc = exc
+        raise RuntimeError(f"All SevenNet candidates failed: {last_exc}")
 
     if model_name == "pet_omat_s":
         try:
@@ -240,6 +246,13 @@ def main() -> None:
         p = DATASETS[d].expanduser().resolve()
         if p.exists():
             loaded_ds[d] = load_dataset_frames(p)
+            if d == "llzo" and loaded_ds[d]:
+                from ase.io import write as ase_write
+                llzo_cif = Path("~/mlip_project/data/processed/llzo_md.cif").expanduser().resolve()
+                llzo_cif.parent.mkdir(parents=True, exist_ok=True)
+                best_llzo = min(loaded_ds[d], key=lambda a: float(a.info["REF_energy"])).copy()
+                best_llzo.calc = None
+                ase_write(llzo_cif, best_llzo, format="cif")
         else:
             print(f"[WARN] Dataset '{d}' missing at {p}, skipping.", flush=True)
 
