@@ -1,0 +1,38 @@
+{
+  "conn_mlip_ts": {
+    "ok": true,
+    "msg": "OK torch= 2.6.0+cu124"
+  },
+  "conn_mlip_ens": {
+    "ok": true,
+    "msg": "OK torch= 2.6.0+cu124 e3nn= 0.4.4"
+  },
+  "conn_mattersim2": {
+    "ok": true,
+    "msg": "OK torch= 2.9.1+cu128 mattersim=ready"
+  },
+  "mace_cli_mlip_ts": {
+    "cli_ok": true,
+    "has_E0s": true,
+    "supports_foundation_e0": true,
+    "has_forces_weight": true,
+    "has_energy_weight": true,
+    "has_foundation_model": true
+  },
+  "mace_cli_mlip_ens": {
+    "cli_ok": true,
+    "has_E0s": true,
+    "supports_foundation_e0": true,
+    "has_forces_weight": true,
+    "has_energy_weight": true,
+    "has_foundation_model": true
+  },
+  "sevenn_mlip_ts": {
+    "ok": false,
+    "detail": "Check the documentation of torch.load to learn more about types accepted by default with weights_only https://pytorch.org/docs/stable/generated/torch.load.html."
+  },
+  "mattersim_mattersim2": {
+    "ok": true,
+    "detail": "MS_OK mods= ['mattersim.training.finetune_mattersim'] bin= False has_force_ratio= False"
+  }
+}
