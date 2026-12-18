@@ -1,0 +1,48 @@
+{
+  "orb_v3_omat": {
+    "model": "orb_v3_omat",
+    "status": "ANCHOR",
+    "peak_vram_mib": 0.0,
+    "margin_mib": 6800.0,
+    "ms_per_step": 0.0,
+    "recommendation": "ZERO_SHOT_ANCHOR",
+    "note": "#7 fixed as zero-shot anchor (18.47 meV/A)"
+  },
+  "mace_omat0": {
+    "model": "mace_omat0",
+    "status": "FAIL",
+    "peak_vram_mib": 0.0,
+    "margin_mib": 6800.0,
+    "ms_per_step": 0.0,
+    "recommendation": "FREEZE_OR_CLI",
+    "note": "RuntimeError: both inputs should have same dtype"
+  },
+  "sevenn_ompa": {
+    "model": "sevenn_ompa",
+    "status": "FAIL",
+    "peak_vram_mib": 0.0,
+    "margin_mib": 6800.0,
+    "ms_per_step": 0.0,
+    "recommendation": "FREEZE_OR_CLI",
+    "note": "Check the documentation of torch.load to learn more about types accepted by default with weights_only https://pytorch.or"
+  },
+  "mace_mpa0": {
+    "model": "mace_mpa0",
+    "status": "FAIL",
+    "peak_vram_mib": 0.0,
+    "margin_mib": 6800.0,
+    "ms_per_step": 0.0,
+    "recommendation": "FREEZE_OR_CLI",
+    "note": "RuntimeError: both inputs should have same dtype"
+  },
+  "mattersim_5m": {
+    "model": "mattersim_5m",
+    "status": "OK",
+    "peak_vram_mib": 306.0,
+    "margin_mib": 6494.0,
+    "ms_per_step": 1185.6,
+    "est_60ep_min": 71.1,
+    "recommendation": "FULL_FT_OK",
+    "note": "cli_finetune_ready"
+  }
+}

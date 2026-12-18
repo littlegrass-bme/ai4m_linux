@@ -1,0 +1,10 @@
+{
+  "model": "mattersim_5m",
+  "status": "OK",
+  "peak_vram_mib": 306.0,
+  "margin_mib": 6494.0,
+  "ms_per_step": 1185.6,
+  "est_60ep_min": 71.1,
+  "recommendation": "FULL_FT_OK",
+  "note": "cli_finetune_ready"
+}
