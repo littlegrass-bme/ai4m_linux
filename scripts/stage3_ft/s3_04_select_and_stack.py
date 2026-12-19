@@ -213,6 +213,12 @@ def main() -> None:
         default=0.15,
         help="Minimum weight lower bound per member in Convex Ridge Stacking (default: 0.15).",
     )
+    parser.add_argument(
+        "--prefer-3model",
+        action="store_true",
+        default=True,
+        help="Prefer best 3-model heterogeneous committee (>= min weight floor) over 2-model.",
+    )
     args = parser.parse_args()
 
     cfg.ensure_s3_dirs()
@@ -319,7 +325,10 @@ def main() -> None:
     b3 = combo_results.get("best_3model_oof")
     chosen_md_key = "best_2model_oof"
     pareto_reason = "2-model chosen (only 2 online models or 3rd model marginal)"
-    if b2 and b3:
+    if b3 and args.prefer_3model and min(b3["weights"].values()) >= args.min_member_weight:
+        chosen_md_key = "best_3model_oof"
+        pareto_reason = f"3-model heterogeneous committee enforced (min_w={min(b3['weights'].values()):.2f} >= {args.min_member_weight:.2f})"
+    elif b2 and b3:
         rmse_gain = (b2["rmse_li"] - b3["rmse_li"]) / max(b2["rmse_li"], 1e-6)
         p99_gain = (b2["p99_err"] - b3["p99_err"]) / max(b2["p99_err"], 1e-6)
         min_w3 = min(b3["weights"].values())

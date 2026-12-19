@@ -125,8 +125,14 @@ def build_env_vars(env_name: str) -> dict[str, str]:
     """Prepare isolated subprocess environment variables for the target Conda env."""
     env = os.environ.copy()
     env["HF_ENDPOINT"] = "https://hf-mirror.com"
+    env["TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD"] = "1"
     if env_name == "mattersim2":
         env.pop("PYTHONNOUSERSITE", None)
+        env.setdefault("LOCAL_RANK", "0")
+        env.setdefault("RANK", "0")
+        env.setdefault("WORLD_SIZE", "1")
+        env.setdefault("MASTER_ADDR", "127.0.0.1")
+        env.setdefault("MASTER_PORT", "29501")
     else:
         env["PYTHONNOUSERSITE"] = "1"
     py_exe = find_conda_python(env_name)

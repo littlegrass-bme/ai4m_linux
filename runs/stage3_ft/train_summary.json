@@ -1,0 +1,33 @@
+{
+  "orb_v3_omat": {
+    "status": "ZERO_SHOT_ANCHOR",
+    "elapsed_min": 0.0,
+    "note": "#7 preserved as zero-shot anchor (18.47 meV/A)"
+  },
+  "mace_omat0": {
+    "status": "TRAINED",
+    "checkpoint": "/home/ubuntu/dmy/models/stage3_ft/mace_omat0/models/ft_mace_omat0.model",
+    "elapsed_min": 4.82
+  },
+  "sevenn_ompa": {
+    "status": "TRAINED",
+    "best_val_rmse_mev_a": 73.44,
+    "checkpoint": "/home/ubuntu/dmy/models/stage3_ft/sevenn_ompa/sevenn_ompa_ft.pt",
+    "elapsed_min": 20.6
+  },
+  "mace_mpa0": {
+    "status": "TRAINED",
+    "checkpoint": "/home/ubuntu/dmy/models/stage3_ft/mace_mpa0/models/ft_mace_mpa0.model",
+    "elapsed_min": 9.18
+  },
+  "mattersim_5m": {
+    "status": "TRAINED",
+    "checkpoint": "/home/ubuntu/dmy/models/stage3_ft/mattersim_5m/last_model.pth",
+    "elapsed_min": 8.14
+  },
+  "mace_omat0_rand": {
+    "status": "TRAINED",
+    "checkpoint": "/home/ubuntu/dmy/models/stage3_ft/mace_omat0_rand/models/ft_mace_omat0_rand.model",
+    "elapsed_min": 4.83
+  }
+}

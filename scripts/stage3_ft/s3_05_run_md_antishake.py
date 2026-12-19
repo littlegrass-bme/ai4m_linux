@@ -45,7 +45,7 @@ def load_stage3_ase_calculator(tag: str, ckpt_path: str, device: str):
     if "sevenn" in tag:
         import torch
         from sevenn.calculator import SevenNetCalculator
-        calc = SevenNetCalculator(model="7net-mf-ompa", modal="omat24", device=device)
+        calc = SevenNetCalculator(model="7net-l3i5", device=device)
         calc.model.load_state_dict(torch.load(ckpt_path, map_location=device))
         calc.model.eval()
         return calc
@@ -192,7 +192,8 @@ def run_worker_md(args: argparse.Namespace) -> None:
     comm_weights: list[float] = [float(comm_info["weights"][t]) for t in comm_tags]
 
     # Run NVE conservation test on both single & committee at 2.0 fs (and 3.0 fs)
-    single_calc = load_stage3_ase_calculator(best_single_tag, resolve_ckpt(best_single_tag), "cuda")
+    single_raw = load_stage3_ase_calculator(best_single_tag, resolve_ckpt(best_single_tag), "cuda")
+    single_calc = md12.V2ASECommitteeCalculator([single_raw], [1.0])
     comm_calcs = [load_stage3_ase_calculator(t, resolve_ckpt(t), "cuda") for t in comm_tags]
     comm_ase = md12.V2ASECommitteeCalculator(comm_calcs, comm_weights)
 

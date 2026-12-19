@@ -71,7 +71,7 @@ def eval_worker(tag: str, base_model: str, ckpt_path: str, ds_items: list[tuple[
             calc = MACECalculator(model_paths=ckpt_path, default_dtype="float32", device=device)
         elif base_model == "sevenn_ompa":
             from sevenn.calculator import SevenNetCalculator
-            calc = SevenNetCalculator(model="7net-mf-ompa", modal="omat24", device=device)
+            calc = SevenNetCalculator(model="7net-l3i5", device=device)
             calc.model.load_state_dict(torch.load(ckpt_path, map_location=device))
             calc.model.eval()
         elif base_model == "mattersim_5m":
