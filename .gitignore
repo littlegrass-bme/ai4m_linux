@@ -6,3 +6,5 @@ logs/
 *.pth
 *.model
 __pycache__/
+
+/runs/stage3_ft/followup_1223/

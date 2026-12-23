@@ -1,0 +1,101 @@
+{
+  "paired_differences": [
+    {
+      "temperature_K": 900,
+      "seed": 42,
+      "group": "two",
+      "quantity": "D_3D",
+      "relative_difference": 0.04047644892183877,
+      "both_window_stable": true
+    },
+    {
+      "temperature_K": 900,
+      "seed": 42,
+      "group": "two",
+      "quantity": "D_ab",
+      "relative_difference": 0.09888760038670408,
+      "both_window_stable": true
+    },
+    {
+      "temperature_K": 900,
+      "seed": 42,
+      "group": "two",
+      "quantity": "D_c",
+      "relative_difference": -0.013303716444867497,
+      "both_window_stable": true
+    },
+    {
+      "temperature_K": 900,
+      "seed": 42,
+      "group": "three",
+      "quantity": "D_3D",
+      "relative_difference": 0.11567594542884652,
+      "both_window_stable": true
+    },
+    {
+      "temperature_K": 900,
+      "seed": 42,
+      "group": "three",
+      "quantity": "D_ab",
+      "relative_difference": 0.04874804240114883,
+      "both_window_stable": true
+    },
+    {
+      "temperature_K": 900,
+      "seed": 42,
+      "group": "three",
+      "quantity": "D_c",
+      "relative_difference": 0.17729763242198082,
+      "both_window_stable": true
+    },
+    {
+      "temperature_K": 1100,
+      "seed": 42,
+      "group": "two",
+      "quantity": "D_3D",
+      "relative_difference": -0.01663455680440795,
+      "both_window_stable": true
+    },
+    {
+      "temperature_K": 1100,
+      "seed": 42,
+      "group": "two",
+      "quantity": "D_ab",
+      "relative_difference": -0.1075759430496166,
+      "both_window_stable": true
+    },
+    {
+      "temperature_K": 1100,
+      "seed": 42,
+      "group": "two",
+      "quantity": "D_c",
+      "relative_difference": 0.09211037019722967,
+      "both_window_stable": true
+    },
+    {
+      "temperature_K": 1100,
+      "seed": 42,
+      "group": "three",
+      "quantity": "D_3D",
+      "relative_difference": -0.19177270522551548,
+      "both_window_stable": true
+    },
+    {
+      "temperature_K": 1100,
+      "seed": 42,
+      "group": "three",
+      "quantity": "D_ab",
+      "relative_difference": -0.25903556725650556,
+      "both_window_stable": true
+    },
+    {
+      "temperature_K": 1100,
+      "seed": 42,
+      "group": "three",
+      "quantity": "D_c",
+      "relative_difference": -0.1113418329518201,
+      "both_window_stable": true
+    }
+  ],
+  "repeated_window_stable_over_20pct": []
+}

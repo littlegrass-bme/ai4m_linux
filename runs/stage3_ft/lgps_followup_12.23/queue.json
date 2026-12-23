@@ -1,0 +1,137 @@
+{
+  "state": "finished",
+  "batches": [
+    {
+      "temperature_K": 1100,
+      "seed": 42,
+      "estimated_seconds": 13223.100323276594,
+      "results": [
+        {
+          "group": "three",
+          "temperature_K": 1100,
+          "seed": 42,
+          "steps": 50000,
+          "weights": {
+            "orb_v3_omat_zs": 0.6511,
+            "mace_omat0_ft": 0.1989,
+            "sevenn_ompa_ft": 0.15
+          },
+          "status": "complete",
+          "wall_seconds": 7096.768138911924,
+          "timed_seconds": 7096.768138911924,
+          "timed_steps": 50000,
+          "peak_cuda_reserved_MiB": 1602.0,
+          "output": "runs/stage3_ft/lgps_followup_12.23/1100K/three/seed_42",
+          "returncode": 0
+        },
+        {
+          "group": "single",
+          "temperature_K": 1100,
+          "seed": 42,
+          "steps": 50000,
+          "weights": {
+            "orb_v3_omat_zs": 1.0
+          },
+          "status": "complete",
+          "wall_seconds": 2001.9470788090257,
+          "timed_seconds": 2001.9470788090257,
+          "timed_steps": 50000,
+          "peak_cuda_reserved_MiB": 472.0,
+          "output": "runs/stage3_ft/lgps_followup_12.23/1100K/single/seed_42",
+          "returncode": 0
+        },
+        {
+          "group": "two",
+          "temperature_K": 1100,
+          "seed": 42,
+          "steps": 50000,
+          "weights": {
+            "orb_v3_omat_zs": 0.7056,
+            "mace_omat0_ft": 0.2944
+          },
+          "status": "complete",
+          "wall_seconds": 3641.82295116398,
+          "timed_seconds": 3641.82295116398,
+          "timed_steps": 50000,
+          "peak_cuda_reserved_MiB": 830.0,
+          "output": "runs/stage3_ft/lgps_followup_12.23/1100K/two/seed_42",
+          "returncode": 0
+        }
+      ],
+      "status": "complete"
+    },
+    {
+      "temperature_K": 900,
+      "seed": 42,
+      "estimated_seconds": 13223.100323276594,
+      "results": [
+        {
+          "group": "three",
+          "temperature_K": 900,
+          "seed": 42,
+          "steps": 50000,
+          "weights": {
+            "orb_v3_omat_zs": 0.6511,
+            "mace_omat0_ft": 0.1989,
+            "sevenn_ompa_ft": 0.15
+          },
+          "status": "complete",
+          "wall_seconds": 7015.550839797943,
+          "timed_seconds": 7015.550839797943,
+          "timed_steps": 50000,
+          "peak_cuda_reserved_MiB": 1602.0,
+          "output": "runs/stage3_ft/lgps_followup_12.23/900K/three/seed_42",
+          "returncode": 0
+        },
+        {
+          "group": "single",
+          "temperature_K": 900,
+          "seed": 42,
+          "steps": 50000,
+          "weights": {
+            "orb_v3_omat_zs": 1.0
+          },
+          "status": "complete",
+          "wall_seconds": 1865.3251459760359,
+          "timed_seconds": 1865.3251459760359,
+          "timed_steps": 50000,
+          "peak_cuda_reserved_MiB": 472.0,
+          "output": "runs/stage3_ft/lgps_followup_12.23/900K/single/seed_42",
+          "returncode": 0
+        },
+        {
+          "group": "two",
+          "temperature_K": 900,
+          "seed": 42,
+          "steps": 50000,
+          "weights": {
+            "orb_v3_omat_zs": 0.7056,
+            "mace_omat0_ft": 0.2944
+          },
+          "status": "complete",
+          "wall_seconds": 3605.3725909939967,
+          "timed_seconds": 3605.3725909939967,
+          "timed_steps": 50000,
+          "peak_cuda_reserved_MiB": 830.0,
+          "output": "runs/stage3_ft/lgps_followup_12.23/900K/two/seed_42",
+          "returncode": 0
+        }
+      ],
+      "status": "complete"
+    },
+    {
+      "temperature_K": 1100,
+      "seed": 43,
+      "estimated_seconds": 8541.323566082865,
+      "results": [],
+      "status": "deferred_budget"
+    }
+  ],
+  "seconds_per_step": {
+    "three": 0.13784778204606846,
+    "single": 0.03509580808808096,
+    "two": 0.0780296126198955
+  },
+  "parallel": true,
+  "pair_min_free_MiB": 20197
+}

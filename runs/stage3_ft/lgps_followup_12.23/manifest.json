@@ -1,0 +1,52 @@
+{
+  "structure": "data/processed/lgps_md_100.cif",
+  "structure_sha256": "39a9d351b35f7e60b2d22ff9a19c30b565623af67e9001eb19177930548d062b",
+  "stacking_sha256": "2bcd95b7696c93d49ee8dd53e861c1b807e7157abcd62aa466987d1bcd44e690",
+  "models": {
+    "orb_v3_omat_zs": {
+      "path": "16d80a128fbe5cb7166d6f6db497c3cbd9394ee75b43eb6acf7e208c4b4796a8.3d6e6a9d102cd0548f41c57c0ea3c6dafe9976e279ccdbc53b6f1317ed520b48",
+      "sha256": "0a41ef1132ad9c41ee0c7b9d855fccabfefb97abe04625c97ec0d07930b6c0f0"
+    },
+    "mace_omat0_ft": {
+      "path": "models/stage3_ft/mace_omat0/models/ft_mace_omat0.model",
+      "sha256": "da5d9b08c147155a9ed5cae3cac874886bddd8e444485378fd4c1682bf8071cb"
+    },
+    "sevenn_ompa_ft": {
+      "path": "models/stage3_ft/sevenn_ompa/sevenn_ompa_ft.pt",
+      "sha256": "77b5af585399d8e6a2acd70e4593480c3b5a800e4b618917015d7d085058d70d"
+    }
+  },
+  "groups": {
+    "single": {
+      "orb_v3_omat_zs": 1.0
+    },
+    "two": {
+      "orb_v3_omat_zs": 0.7056,
+      "mace_omat0_ft": 0.2944
+    },
+    "three": {
+      "orb_v3_omat_zs": 0.6511,
+      "mace_omat0_ft": 0.1989,
+      "sevenn_ompa_ft": 0.15
+    }
+  },
+  "protocol": {
+    "steps": 50000,
+    "dt_fs": 2,
+    "record_interval": 25,
+    "equilibration_ps": 10,
+    "friction_fs_inverse": 0.01,
+    "fixcm": false,
+    "integrator": "ASE Langevin",
+    "dtype": "float32"
+  },
+  "python": "3.12.16",
+  "device": "NVIDIA L20-24Q",
+  "packages": {
+    "torch": "2.6.0+cu124",
+    "ase": "3.30.0",
+    "orb-models": "0.5.5",
+    "mace-torch": "0.3.17",
+    "sevenn": "0.10.4"
+  }
+}
