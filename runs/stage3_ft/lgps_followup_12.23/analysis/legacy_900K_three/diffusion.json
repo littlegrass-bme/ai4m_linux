@@ -1,0 +1,40 @@
+{
+  "label": "legacy_900K_three",
+  "trajectory": "runs/stage3_ft/md/s3_ft_committee/md_900K.traj",
+  "samples": 1001,
+  "duration_ps": 50.0,
+  "metadata": {
+    "protocol": "legacy"
+  },
+  "diffusion": {
+    "prefix_50ps": {
+      "D_3D": {
+        "cm2_s": 2.6538128393604243e-05,
+        "windows_cm2_s": [
+          2.6538128393604243e-05,
+          2.2651977542517877e-05,
+          2.767152852264858e-05
+        ],
+        "window_stable": true
+      },
+      "D_ab": {
+        "cm2_s": 1.5602037899828784e-05,
+        "windows_cm2_s": [
+          1.5602037899828784e-05,
+          1.3737728310798364e-05,
+          1.4725140696120482e-05
+        ],
+        "window_stable": true
+      },
+      "D_c": {
+        "cm2_s": 4.841030938115516e-05,
+        "windows_cm2_s": [
+          4.841030938115516e-05,
+          4.04804760059569e-05,
+          5.356430417570476e-05
+        ],
+        "window_stable": true
+      }
+    }
+  }
+}

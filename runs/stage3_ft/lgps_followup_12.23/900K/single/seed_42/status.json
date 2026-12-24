@@ -1,0 +1,14 @@
+{
+  "group": "single",
+  "temperature_K": 900,
+  "seed": 42,
+  "steps": 50000,
+  "weights": {
+    "orb_v3_omat_zs": 1.0
+  },
+  "status": "complete",
+  "wall_seconds": 1865.3251459760359,
+  "timed_seconds": 1865.3251459760359,
+  "timed_steps": 50000,
+  "peak_cuda_reserved_MiB": 472.0
+}

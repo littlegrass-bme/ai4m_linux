@@ -1,0 +1,3 @@
+source,temperature_K,D_3D_cm2_s,value_type,structure_match
+Mo et al. 2012 Fig. 4a,900,3.1e-5,direct_AIMD_approximate_figure_read,unconfirmed
+Mo et al. 2012 Fig. 4a,1100,5.2e-5,Arrhenius_fit_approximate_figure_read,unconfirmed

@@ -1,0 +1,15 @@
+{
+  "group": "two",
+  "temperature_K": 900,
+  "seed": 42,
+  "steps": 50000,
+  "weights": {
+    "orb_v3_omat_zs": 0.7056,
+    "mace_omat0_ft": 0.2944
+  },
+  "status": "complete",
+  "wall_seconds": 3605.3725909939967,
+  "timed_seconds": 3605.3725909939967,
+  "timed_steps": 50000,
+  "peak_cuda_reserved_MiB": 830.0
+}
