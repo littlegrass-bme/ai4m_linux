@@ -1,0 +1,119 @@
+{
+  "mode": "baseline_fullz",
+  "dry_run": false,
+  "out_dir": "/home/ubuntu/dmy/stage4_single_ft/out_stage4_ft/baseline_fullz",
+  "foundation_model": "medium-omat-0",
+  "atomic_numbers_source": "SKIPPED (using --foundation_model_elements=True)",
+  "atomic_numbers_error": null,
+  "atomic_numbers_check": {
+    "checked": false,
+    "missing": [
+      [
+        3,
+        "Li"
+      ],
+      [
+        8,
+        "O"
+      ],
+      [
+        14,
+        "Si"
+      ],
+      [
+        15,
+        "P"
+      ],
+      [
+        16,
+        "S"
+      ],
+      [
+        17,
+        "Cl"
+      ],
+      [
+        32,
+        "Ge"
+      ],
+      [
+        40,
+        "Zr"
+      ],
+      [
+        57,
+        "La"
+      ]
+    ]
+  },
+  "cli_probe": {
+    "ok": true,
+    "returncode": 0,
+    "flags": {
+      "foundation_model_elements": "--foundation_model_elements",
+      "freeze": "--freeze",
+      "atomic_numbers": "--atomic_numbers",
+      "E0s": "--E0s",
+      "foundation_model": "--foundation_model",
+      "multiheads_finetuning": "--multiheads_finetuning",
+      "pt_train_file": "--pt_train_file",
+      "num_samples_pt": "--num_samples_pt",
+      "foundation_head": "--foundation_head",
+      "heads": "--heads",
+      "replay_weight": "--foundation_model_readout"
+    }
+  },
+  "mix_stats": null,
+  "run_name": "s4_baseline_fullz",
+  "hyperparams": {
+    "lr": 0.0005,
+    "max_num_epochs": 60,
+    "patience": 15,
+    "forces_weight": 100.0,
+    "energy_weight": 1.0,
+    "batch_size": 2,
+    "valid_batch_size": 2,
+    "ema_decay": 0.99,
+    "freeze": null,
+    "element_strategy": "--foundation_model_elements=True",
+    "seed": 42,
+    "device": "cuda"
+  },
+  "replay": {
+    "strategy": "none"
+  },
+  "command": [
+    "/home/ubuntu/miniforge3/envs/mlip_ts/bin/python",
+    "-m",
+    "mace.cli.run_train",
+    "--name=s4_baseline_fullz",
+    "--train_file=/home/ubuntu/dmy/data/processed/stage3_ft/train_liqbc_n50.extxyz",
+    "--valid_file=/home/ubuntu/dmy/data/processed/stage3_ft/val_liqbc_n50.extxyz",
+    "--foundation_model=medium-omat-0",
+    "--default_dtype=float32",
+    "--energy_key=REF_energy",
+    "--forces_key=REF_forces",
+    "--lr=0.0005",
+    "--forces_weight=100.0",
+    "--energy_weight=1.0",
+    "--batch_size=2",
+    "--valid_batch_size=2",
+    "--max_num_epochs=60",
+    "--patience=15",
+    "--ema",
+    "--ema_decay=0.99",
+    "--amsgrad",
+    "--device=cuda",
+    "--seed=42",
+    "--E0s=foundation",
+    "--model_dir=/home/ubuntu/dmy/stage4_single_ft/out_stage4_ft/baseline_fullz/models",
+    "--log_dir=/home/ubuntu/dmy/stage4_single_ft/out_stage4_ft/baseline_fullz/logs",
+    "--checkpoints_dir=/home/ubuntu/dmy/stage4_single_ft/out_stage4_ft/baseline_fullz/checkpoints",
+    "--results_dir=/home/ubuntu/dmy/stage4_single_ft/out_stage4_ft/baseline_fullz/results",
+    "--foundation_model_elements=True"
+  ],
+  "status": "TRAINED",
+  "elapsed_min": 5.05,
+  "checkpoint": "/home/ubuntu/dmy/stage4_single_ft/out_stage4_ft/baseline_fullz/models/s4_baseline_fullz.model",
+  "checkpoint_sha256": "2192aa6108ff95509c552d1cfafca54c0786de7095c4099e10df59596ab0496d"
+}

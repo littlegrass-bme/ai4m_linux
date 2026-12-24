@@ -1,0 +1,565 @@
+{
+  "project_root": "/home/ubuntu/dmy",
+  "device": "cuda",
+  "datasets": {
+    "lgps": {
+      "path": "/home/ubuntu/dmy/data/processed/lgps_val_150.extxyz",
+      "counts": {
+        "LGPS_50": 75,
+        "LGPS_400": 75
+      }
+    },
+    "lpscl": {
+      "path": "/home/ubuntu/dmy/data/raw/FIRE_LPSCl/Li-Li6PS5Cl/soap_selected_200_test.xyz",
+      "counts": {
+        "Li_rich": 164,
+        "Li6PS5Cl": 36
+      }
+    }
+  },
+  "sevennet_paired": {
+    "model_arg": "7net-l3i5",
+    "device": "cuda",
+    "base_checkpoint_path": "/home/ubuntu/miniforge3/envs/mlip_ts/lib/python3.12/site-packages/sevenn/pretrained_potentials/SevenNet_l3i5/checkpoint_l3i5.pth",
+    "base_checkpoint_sha256": "a7ff190d41efe5b8317a03d20a468e4036a1a3e64e0b14fdbab64ac3f4bfc09d",
+    "ft_checkpoint_path": "/home/ubuntu/dmy/models/stage3_ft/sevenn_ompa/sevenn_ompa_ft.pt",
+    "ft_checkpoint_sha256": "77b5af585399d8e6a2acd70e4593480c3b5a800e4b618917015d7d085058d70d",
+    "load_timings_sec": {
+      "zs_load": 3.27,
+      "zs_lgps": 14.09,
+      "zs_lpscl": 11.92,
+      "ft_load": 2.8,
+      "ft_lgps": 11.32,
+      "ft_lpscl": 12.2
+    }
+  },
+  "mace_cl_check": {
+    "mace_omat0": {
+      "checkpoint_path": "/home/ubuntu/dmy/models/stage3_ft/mace_omat0/models/ft_mace_omat0.model",
+      "exists": true,
+      "checkpoint_sha256": "da5d9b08c147155a9ed5cae3cac874886bddd8e444485378fd4c1682bf8071cb",
+      "atomic_numbers": [
+        3,
+        15,
+        16,
+        32
+      ],
+      "z_table_zs": null,
+      "supports_cl_17": false,
+      "supports_la_57": false,
+      "n_elements": 4,
+      "subsets": {
+        "Li6PS5Cl": {
+          "status": "FAILED",
+          "error_type": "ValueError",
+          "error_message": "17 is not in list",
+          "supported_atomic_numbers": [
+            3,
+            15,
+            16,
+            32
+          ],
+          "supports_cl_17": false
+        },
+        "Li_rich": {
+          "status": "FAILED",
+          "error_type": "ValueError",
+          "error_message": "17 is not in list",
+          "supported_atomic_numbers": [
+            3,
+            15,
+            16,
+            32
+          ],
+          "supports_cl_17": false
+        }
+      }
+    },
+    "mace_mpa0": {
+      "checkpoint_path": "/home/ubuntu/dmy/models/stage3_ft/mace_mpa0/models/ft_mace_mpa0.model",
+      "exists": true,
+      "checkpoint_sha256": "865690f54c5b8844e7d858676b91c324a33ab1a6cfc91e59ca0e800815dc0093",
+      "atomic_numbers": [
+        3,
+        15,
+        16,
+        32
+      ],
+      "z_table_zs": null,
+      "supports_cl_17": false,
+      "supports_la_57": false,
+      "n_elements": 4,
+      "subsets": {
+        "Li6PS5Cl": {
+          "status": "FAILED",
+          "error_type": "ValueError",
+          "error_message": "17 is not in list",
+          "supported_atomic_numbers": [
+            3,
+            15,
+            16,
+            32
+          ],
+          "supports_cl_17": false
+        },
+        "Li_rich": {
+          "status": "FAILED",
+          "error_type": "ValueError",
+          "error_message": "17 is not in list",
+          "supported_atomic_numbers": [
+            3,
+            15,
+            16,
+            32
+          ],
+          "supports_cl_17": false
+        }
+      }
+    },
+    "mace_omat0_rand": {
+      "checkpoint_path": "/home/ubuntu/dmy/models/stage3_ft/mace_omat0_rand/models/ft_mace_omat0_rand.model",
+      "exists": true,
+      "checkpoint_sha256": "160d474a173983f784cb35d61950f9e634ee274cd6da4997821446b972dc90f9",
+      "atomic_numbers": [
+        3,
+        15,
+        16,
+        32
+      ],
+      "z_table_zs": null,
+      "supports_cl_17": false,
+      "supports_la_57": false,
+      "n_elements": 4,
+      "subsets": {
+        "Li6PS5Cl": {
+          "status": "FAILED",
+          "error_type": "ValueError",
+          "error_message": "17 is not in list",
+          "supported_atomic_numbers": [
+            3,
+            15,
+            16,
+            32
+          ],
+          "supports_cl_17": false
+        },
+        "Li_rich": {
+          "status": "FAILED",
+          "error_type": "ValueError",
+          "error_message": "17 is not in list",
+          "supported_atomic_numbers": [
+            3,
+            15,
+            16,
+            32
+          ],
+          "supports_cl_17": false
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "dataset": "lgps",
+      "subset": "all",
+      "frames": 150,
+      "model": "sevenn_7net-l3i5_zs_recheck",
+      "Li_components": 40500,
+      "Li_atoms": 13500,
+      "RMSE_meV_A": 64.6808,
+      "ref_RMS_meV_A": 475.2006,
+      "relative_RMS_pct": 13.6113,
+      "status": "OK"
+    },
+    {
+      "dataset": "lgps",
+      "subset": "LGPS_400",
+      "frames": 75,
+      "model": "sevenn_7net-l3i5_zs_recheck",
+      "Li_components": 36000,
+      "Li_atoms": 12000,
+      "RMSE_meV_A": 66.1205,
+      "ref_RMS_meV_A": 482.8521,
+      "relative_RMS_pct": 13.6937,
+      "status": "OK"
+    },
+    {
+      "dataset": "lgps",
+      "subset": "LGPS_50",
+      "frames": 75,
+      "model": "sevenn_7net-l3i5_zs_recheck",
+      "Li_components": 4500,
+      "Li_atoms": 1500,
+      "RMSE_meV_A": 51.7413,
+      "ref_RMS_meV_A": 408.8656,
+      "relative_RMS_pct": 12.6548,
+      "status": "OK"
+    },
+    {
+      "dataset": "lpscl",
+      "subset": "all",
+      "frames": 200,
+      "model": "sevenn_7net-l3i5_zs_recheck",
+      "Li_components": 66330,
+      "Li_atoms": 22110,
+      "RMSE_meV_A": 110.7972,
+      "ref_RMS_meV_A": 351.067,
+      "relative_RMS_pct": 31.5601,
+      "status": "OK"
+    },
+    {
+      "dataset": "lpscl",
+      "subset": "Li6PS5Cl",
+      "frames": 36,
+      "model": "sevenn_7net-l3i5_zs_recheck",
+      "Li_components": 2592,
+      "Li_atoms": 864,
+      "RMSE_meV_A": 46.1032,
+      "ref_RMS_meV_A": 414.7743,
+      "relative_RMS_pct": 11.1153,
+      "status": "OK"
+    },
+    {
+      "dataset": "lpscl",
+      "subset": "Li_rich",
+      "frames": 164,
+      "model": "sevenn_7net-l3i5_zs_recheck",
+      "Li_components": 63738,
+      "Li_atoms": 21246,
+      "RMSE_meV_A": 112.6446,
+      "ref_RMS_meV_A": 348.2297,
+      "relative_RMS_pct": 32.3478,
+      "status": "OK"
+    },
+    {
+      "dataset": "lgps",
+      "subset": "all",
+      "frames": 150,
+      "model": "sevenn_ompa_ft_recheck",
+      "Li_components": 40500,
+      "Li_atoms": 13500,
+      "RMSE_meV_A": 40.0199,
+      "ref_RMS_meV_A": 475.2006,
+      "relative_RMS_pct": 8.4217,
+      "status": "OK"
+    },
+    {
+      "dataset": "lgps",
+      "subset": "LGPS_400",
+      "frames": 75,
+      "model": "sevenn_ompa_ft_recheck",
+      "Li_components": 36000,
+      "Li_atoms": 12000,
+      "RMSE_meV_A": 41.0077,
+      "ref_RMS_meV_A": 482.8521,
+      "relative_RMS_pct": 8.4928,
+      "status": "OK"
+    },
+    {
+      "dataset": "lgps",
+      "subset": "LGPS_50",
+      "frames": 75,
+      "model": "sevenn_ompa_ft_recheck",
+      "Li_components": 4500,
+      "Li_atoms": 1500,
+      "RMSE_meV_A": 31.0041,
+      "ref_RMS_meV_A": 408.8656,
+      "relative_RMS_pct": 7.5829,
+      "status": "OK"
+    },
+    {
+      "dataset": "lpscl",
+      "subset": "all",
+      "frames": 200,
+      "model": "sevenn_ompa_ft_recheck",
+      "Li_components": 66330,
+      "Li_atoms": 22110,
+      "RMSE_meV_A": 130.9016,
+      "ref_RMS_meV_A": 351.067,
+      "relative_RMS_pct": 37.2868,
+      "status": "OK"
+    },
+    {
+      "dataset": "lpscl",
+      "subset": "Li6PS5Cl",
+      "frames": 36,
+      "model": "sevenn_ompa_ft_recheck",
+      "Li_components": 2592,
+      "Li_atoms": 864,
+      "RMSE_meV_A": 60.126,
+      "ref_RMS_meV_A": 414.7743,
+      "relative_RMS_pct": 14.4961,
+      "status": "OK"
+    },
+    {
+      "dataset": "lpscl",
+      "subset": "Li_rich",
+      "frames": 164,
+      "model": "sevenn_ompa_ft_recheck",
+      "Li_components": 63738,
+      "Li_atoms": 21246,
+      "RMSE_meV_A": 132.9851,
+      "ref_RMS_meV_A": 348.2297,
+      "relative_RMS_pct": 38.1889,
+      "status": "OK"
+    },
+    {
+      "dataset": "lgps",
+      "subset": "all",
+      "frames": 150,
+      "model": "orig_s3_sevenn_zs",
+      "Li_components": 40500,
+      "Li_atoms": 13500,
+      "RMSE_meV_A": 64.6808,
+      "ref_RMS_meV_A": 475.2006,
+      "relative_RMS_pct": 13.6113,
+      "status": "EXISTING_NPZ(/home/ubuntu/dmy/runs/stage3_ft/offline_eval/lgps/pred_sevenn_ompa_zs.npz)"
+    },
+    {
+      "dataset": "lgps",
+      "subset": "LGPS_400",
+      "frames": 75,
+      "model": "orig_s3_sevenn_zs",
+      "Li_components": 36000,
+      "Li_atoms": 12000,
+      "RMSE_meV_A": 66.1205,
+      "ref_RMS_meV_A": 482.8521,
+      "relative_RMS_pct": 13.6937,
+      "status": "EXISTING_NPZ(/home/ubuntu/dmy/runs/stage3_ft/offline_eval/lgps/pred_sevenn_ompa_zs.npz)"
+    },
+    {
+      "dataset": "lgps",
+      "subset": "LGPS_50",
+      "frames": 75,
+      "model": "orig_s3_sevenn_zs",
+      "Li_components": 4500,
+      "Li_atoms": 1500,
+      "RMSE_meV_A": 51.7413,
+      "ref_RMS_meV_A": 408.8656,
+      "relative_RMS_pct": 12.6548,
+      "status": "EXISTING_NPZ(/home/ubuntu/dmy/runs/stage3_ft/offline_eval/lgps/pred_sevenn_ompa_zs.npz)"
+    },
+    {
+      "dataset": "lgps",
+      "subset": "all",
+      "frames": 150,
+      "model": "orig_s3_sevenn_ft",
+      "Li_components": 40500,
+      "Li_atoms": 13500,
+      "RMSE_meV_A": 40.0199,
+      "ref_RMS_meV_A": 475.2006,
+      "relative_RMS_pct": 8.4217,
+      "status": "EXISTING_NPZ(/home/ubuntu/dmy/runs/stage3_ft/offline_eval/lgps/pred_sevenn_ompa_ft.npz)"
+    },
+    {
+      "dataset": "lgps",
+      "subset": "LGPS_400",
+      "frames": 75,
+      "model": "orig_s3_sevenn_ft",
+      "Li_components": 36000,
+      "Li_atoms": 12000,
+      "RMSE_meV_A": 41.0077,
+      "ref_RMS_meV_A": 482.8521,
+      "relative_RMS_pct": 8.4928,
+      "status": "EXISTING_NPZ(/home/ubuntu/dmy/runs/stage3_ft/offline_eval/lgps/pred_sevenn_ompa_ft.npz)"
+    },
+    {
+      "dataset": "lgps",
+      "subset": "LGPS_50",
+      "frames": 75,
+      "model": "orig_s3_sevenn_ft",
+      "Li_components": 4500,
+      "Li_atoms": 1500,
+      "RMSE_meV_A": 31.004,
+      "ref_RMS_meV_A": 408.8656,
+      "relative_RMS_pct": 7.5829,
+      "status": "EXISTING_NPZ(/home/ubuntu/dmy/runs/stage3_ft/offline_eval/lgps/pred_sevenn_ompa_ft.npz)"
+    },
+    {
+      "dataset": "lpscl",
+      "subset": "all",
+      "frames": 200,
+      "model": "orig_s3_sevenn_zs",
+      "Li_components": 66330,
+      "Li_atoms": 22110,
+      "RMSE_meV_A": 110.7972,
+      "ref_RMS_meV_A": 351.067,
+      "relative_RMS_pct": 31.5601,
+      "status": "EXISTING_NPZ(/home/ubuntu/dmy/runs/stage3_ft/offline_eval/lpscl/pred_sevenn_ompa_zs.npz)"
+    },
+    {
+      "dataset": "lpscl",
+      "subset": "Li6PS5Cl",
+      "frames": 36,
+      "model": "orig_s3_sevenn_zs",
+      "Li_components": 2592,
+      "Li_atoms": 864,
+      "RMSE_meV_A": 46.1032,
+      "ref_RMS_meV_A": 414.7743,
+      "relative_RMS_pct": 11.1153,
+      "status": "EXISTING_NPZ(/home/ubuntu/dmy/runs/stage3_ft/offline_eval/lpscl/pred_sevenn_ompa_zs.npz)"
+    },
+    {
+      "dataset": "lpscl",
+      "subset": "Li_rich",
+      "frames": 164,
+      "model": "orig_s3_sevenn_zs",
+      "Li_components": 63738,
+      "Li_atoms": 21246,
+      "RMSE_meV_A": 112.6446,
+      "ref_RMS_meV_A": 348.2297,
+      "relative_RMS_pct": 32.3478,
+      "status": "EXISTING_NPZ(/home/ubuntu/dmy/runs/stage3_ft/offline_eval/lpscl/pred_sevenn_ompa_zs.npz)"
+    },
+    {
+      "dataset": "lpscl",
+      "subset": "all",
+      "frames": 200,
+      "model": "orig_s3_sevenn_ft",
+      "Li_components": 66330,
+      "Li_atoms": 22110,
+      "RMSE_meV_A": 130.9016,
+      "ref_RMS_meV_A": 351.067,
+      "relative_RMS_pct": 37.2868,
+      "status": "EXISTING_NPZ(/home/ubuntu/dmy/runs/stage3_ft/offline_eval/lpscl/pred_sevenn_ompa_ft.npz)"
+    },
+    {
+      "dataset": "lpscl",
+      "subset": "Li6PS5Cl",
+      "frames": 36,
+      "model": "orig_s3_sevenn_ft",
+      "Li_components": 2592,
+      "Li_atoms": 864,
+      "RMSE_meV_A": 60.126,
+      "ref_RMS_meV_A": 414.7743,
+      "relative_RMS_pct": 14.4961,
+      "status": "EXISTING_NPZ(/home/ubuntu/dmy/runs/stage3_ft/offline_eval/lpscl/pred_sevenn_ompa_ft.npz)"
+    },
+    {
+      "dataset": "lpscl",
+      "subset": "Li_rich",
+      "frames": 164,
+      "model": "orig_s3_sevenn_ft",
+      "Li_components": 63738,
+      "Li_atoms": 21246,
+      "RMSE_meV_A": 132.9851,
+      "ref_RMS_meV_A": 348.2297,
+      "relative_RMS_pct": 38.1889,
+      "status": "EXISTING_NPZ(/home/ubuntu/dmy/runs/stage3_ft/offline_eval/lpscl/pred_sevenn_ompa_ft.npz)"
+    },
+    {
+      "dataset": "lpscl",
+      "subset": "Li6PS5Cl",
+      "frames": 36,
+      "model": "mace_omat0_ft_recheck",
+      "status": "ValueError: 17 is not in list"
+    },
+    {
+      "dataset": "lpscl",
+      "subset": "Li_rich",
+      "frames": 164,
+      "model": "mace_omat0_ft_recheck",
+      "status": "ValueError: 17 is not in list"
+    },
+    {
+      "dataset": "lpscl",
+      "subset": "Li6PS5Cl",
+      "frames": 36,
+      "model": "mace_mpa0_ft_recheck",
+      "status": "ValueError: 17 is not in list"
+    },
+    {
+      "dataset": "lpscl",
+      "subset": "Li_rich",
+      "frames": 164,
+      "model": "mace_mpa0_ft_recheck",
+      "status": "ValueError: 17 is not in list"
+    },
+    {
+      "dataset": "lpscl",
+      "subset": "Li6PS5Cl",
+      "frames": 36,
+      "model": "mace_omat0_rand_ft_recheck",
+      "status": "ValueError: 17 is not in list"
+    },
+    {
+      "dataset": "lpscl",
+      "subset": "Li_rich",
+      "frames": 164,
+      "model": "mace_omat0_rand_ft_recheck",
+      "status": "ValueError: 17 is not in list"
+    },
+    {
+      "dataset": "lpscl",
+      "subset": "all",
+      "frames": 200,
+      "model": "orig_s3_mace_omat0_zs",
+      "Li_components": 66330,
+      "Li_atoms": 22110,
+      "RMSE_meV_A": 45.3229,
+      "ref_RMS_meV_A": 351.067,
+      "relative_RMS_pct": 12.9101,
+      "status": "EXISTING_NPZ(/home/ubuntu/dmy/runs/stage3_ft/offline_eval/lpscl/pred_mace_omat0_zs.npz)"
+    },
+    {
+      "dataset": "lpscl",
+      "subset": "Li6PS5Cl",
+      "frames": 36,
+      "model": "orig_s3_mace_omat0_zs",
+      "Li_components": 2592,
+      "Li_atoms": 864,
+      "RMSE_meV_A": 22.8998,
+      "ref_RMS_meV_A": 414.7743,
+      "relative_RMS_pct": 5.521,
+      "status": "EXISTING_NPZ(/home/ubuntu/dmy/runs/stage3_ft/offline_eval/lpscl/pred_mace_omat0_zs.npz)"
+    },
+    {
+      "dataset": "lpscl",
+      "subset": "Li_rich",
+      "frames": 164,
+      "model": "orig_s3_mace_omat0_zs",
+      "Li_components": 63738,
+      "Li_atoms": 21246,
+      "RMSE_meV_A": 46.0041,
+      "ref_RMS_meV_A": 348.2297,
+      "relative_RMS_pct": 13.2109,
+      "status": "EXISTING_NPZ(/home/ubuntu/dmy/runs/stage3_ft/offline_eval/lpscl/pred_mace_omat0_zs.npz)"
+    },
+    {
+      "dataset": "lpscl",
+      "subset": "all",
+      "frames": 200,
+      "model": "orig_s3_mace_mpa0_zs",
+      "Li_components": 66330,
+      "Li_atoms": 22110,
+      "RMSE_meV_A": 70.4221,
+      "ref_RMS_meV_A": 351.067,
+      "relative_RMS_pct": 20.0594,
+      "status": "EXISTING_NPZ(/home/ubuntu/dmy/runs/stage3_ft/offline_eval/lpscl/pred_mace_mpa0_zs.npz)"
+    },
+    {
+      "dataset": "lpscl",
+      "subset": "Li6PS5Cl",
+      "frames": 36,
+      "model": "orig_s3_mace_mpa0_zs",
+      "Li_components": 2592,
+      "Li_atoms": 864,
+      "RMSE_meV_A": 64.4063,
+      "ref_RMS_meV_A": 414.7743,
+      "relative_RMS_pct": 15.528,
+      "status": "EXISTING_NPZ(/home/ubuntu/dmy/runs/stage3_ft/offline_eval/lpscl/pred_mace_mpa0_zs.npz)"
+    },
+    {
+      "dataset": "lpscl",
+      "subset": "Li_rich",
+      "frames": 164,
+      "model": "orig_s3_mace_mpa0_zs",
+      "Li_components": 63738,
+      "Li_atoms": 21246,
+      "RMSE_meV_A": 70.6559,
+      "ref_RMS_meV_A": 348.2297,
+      "relative_RMS_pct": 20.29,
+      "status": "EXISTING_NPZ(/home/ubuntu/dmy/runs/stage3_ft/offline_eval/lpscl/pred_mace_mpa0_zs.npz)"
+    }
+  ]
+}

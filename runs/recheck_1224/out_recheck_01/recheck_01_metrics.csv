@@ -1,0 +1,37 @@
+﻿dataset,subset,frames,model,Li_components,Li_atoms,RMSE_meV_A,ref_RMS_meV_A,relative_RMS_pct,status
+lgps,all,150,sevenn_7net-l3i5_zs_recheck,40500,13500,64.6808,475.2006,13.6113,OK
+lgps,LGPS_400,75,sevenn_7net-l3i5_zs_recheck,36000,12000,66.1205,482.8521,13.6937,OK
+lgps,LGPS_50,75,sevenn_7net-l3i5_zs_recheck,4500,1500,51.7413,408.8656,12.6548,OK
+lpscl,all,200,sevenn_7net-l3i5_zs_recheck,66330,22110,110.7972,351.067,31.5601,OK
+lpscl,Li6PS5Cl,36,sevenn_7net-l3i5_zs_recheck,2592,864,46.1032,414.7743,11.1153,OK
+lpscl,Li_rich,164,sevenn_7net-l3i5_zs_recheck,63738,21246,112.6446,348.2297,32.3478,OK
+lgps,all,150,sevenn_ompa_ft_recheck,40500,13500,40.0199,475.2006,8.4217,OK
+lgps,LGPS_400,75,sevenn_ompa_ft_recheck,36000,12000,41.0077,482.8521,8.4928,OK
+lgps,LGPS_50,75,sevenn_ompa_ft_recheck,4500,1500,31.0041,408.8656,7.5829,OK
+lpscl,all,200,sevenn_ompa_ft_recheck,66330,22110,130.9016,351.067,37.2868,OK
+lpscl,Li6PS5Cl,36,sevenn_ompa_ft_recheck,2592,864,60.126,414.7743,14.4961,OK
+lpscl,Li_rich,164,sevenn_ompa_ft_recheck,63738,21246,132.9851,348.2297,38.1889,OK
+lgps,all,150,orig_s3_sevenn_zs,40500,13500,64.6808,475.2006,13.6113,EXISTING_NPZ(/home/ubuntu/dmy/runs/stage3_ft/offline_eval/lgps/pred_sevenn_ompa_zs.npz)
+lgps,LGPS_400,75,orig_s3_sevenn_zs,36000,12000,66.1205,482.8521,13.6937,EXISTING_NPZ(/home/ubuntu/dmy/runs/stage3_ft/offline_eval/lgps/pred_sevenn_ompa_zs.npz)
+lgps,LGPS_50,75,orig_s3_sevenn_zs,4500,1500,51.7413,408.8656,12.6548,EXISTING_NPZ(/home/ubuntu/dmy/runs/stage3_ft/offline_eval/lgps/pred_sevenn_ompa_zs.npz)
+lgps,all,150,orig_s3_sevenn_ft,40500,13500,40.0199,475.2006,8.4217,EXISTING_NPZ(/home/ubuntu/dmy/runs/stage3_ft/offline_eval/lgps/pred_sevenn_ompa_ft.npz)
+lgps,LGPS_400,75,orig_s3_sevenn_ft,36000,12000,41.0077,482.8521,8.4928,EXISTING_NPZ(/home/ubuntu/dmy/runs/stage3_ft/offline_eval/lgps/pred_sevenn_ompa_ft.npz)
+lgps,LGPS_50,75,orig_s3_sevenn_ft,4500,1500,31.004,408.8656,7.5829,EXISTING_NPZ(/home/ubuntu/dmy/runs/stage3_ft/offline_eval/lgps/pred_sevenn_ompa_ft.npz)
+lpscl,all,200,orig_s3_sevenn_zs,66330,22110,110.7972,351.067,31.5601,EXISTING_NPZ(/home/ubuntu/dmy/runs/stage3_ft/offline_eval/lpscl/pred_sevenn_ompa_zs.npz)
+lpscl,Li6PS5Cl,36,orig_s3_sevenn_zs,2592,864,46.1032,414.7743,11.1153,EXISTING_NPZ(/home/ubuntu/dmy/runs/stage3_ft/offline_eval/lpscl/pred_sevenn_ompa_zs.npz)
+lpscl,Li_rich,164,orig_s3_sevenn_zs,63738,21246,112.6446,348.2297,32.3478,EXISTING_NPZ(/home/ubuntu/dmy/runs/stage3_ft/offline_eval/lpscl/pred_sevenn_ompa_zs.npz)
+lpscl,all,200,orig_s3_sevenn_ft,66330,22110,130.9016,351.067,37.2868,EXISTING_NPZ(/home/ubuntu/dmy/runs/stage3_ft/offline_eval/lpscl/pred_sevenn_ompa_ft.npz)
+lpscl,Li6PS5Cl,36,orig_s3_sevenn_ft,2592,864,60.126,414.7743,14.4961,EXISTING_NPZ(/home/ubuntu/dmy/runs/stage3_ft/offline_eval/lpscl/pred_sevenn_ompa_ft.npz)
+lpscl,Li_rich,164,orig_s3_sevenn_ft,63738,21246,132.9851,348.2297,38.1889,EXISTING_NPZ(/home/ubuntu/dmy/runs/stage3_ft/offline_eval/lpscl/pred_sevenn_ompa_ft.npz)
+lpscl,Li6PS5Cl,36,mace_omat0_ft_recheck,,,,,,ValueError: 17 is not in list
+lpscl,Li_rich,164,mace_omat0_ft_recheck,,,,,,ValueError: 17 is not in list
+lpscl,Li6PS5Cl,36,mace_mpa0_ft_recheck,,,,,,ValueError: 17 is not in list
+lpscl,Li_rich,164,mace_mpa0_ft_recheck,,,,,,ValueError: 17 is not in list
+lpscl,Li6PS5Cl,36,mace_omat0_rand_ft_recheck,,,,,,ValueError: 17 is not in list
+lpscl,Li_rich,164,mace_omat0_rand_ft_recheck,,,,,,ValueError: 17 is not in list
+lpscl,all,200,orig_s3_mace_omat0_zs,66330,22110,45.3229,351.067,12.9101,EXISTING_NPZ(/home/ubuntu/dmy/runs/stage3_ft/offline_eval/lpscl/pred_mace_omat0_zs.npz)
+lpscl,Li6PS5Cl,36,orig_s3_mace_omat0_zs,2592,864,22.8998,414.7743,5.521,EXISTING_NPZ(/home/ubuntu/dmy/runs/stage3_ft/offline_eval/lpscl/pred_mace_omat0_zs.npz)
+lpscl,Li_rich,164,orig_s3_mace_omat0_zs,63738,21246,46.0041,348.2297,13.2109,EXISTING_NPZ(/home/ubuntu/dmy/runs/stage3_ft/offline_eval/lpscl/pred_mace_omat0_zs.npz)
+lpscl,all,200,orig_s3_mace_mpa0_zs,66330,22110,70.4221,351.067,20.0594,EXISTING_NPZ(/home/ubuntu/dmy/runs/stage3_ft/offline_eval/lpscl/pred_mace_mpa0_zs.npz)
+lpscl,Li6PS5Cl,36,orig_s3_mace_mpa0_zs,2592,864,64.4063,414.7743,15.528,EXISTING_NPZ(/home/ubuntu/dmy/runs/stage3_ft/offline_eval/lpscl/pred_mace_mpa0_zs.npz)
+lpscl,Li_rich,164,orig_s3_mace_mpa0_zs,63738,21246,70.6559,348.2297,20.29,EXISTING_NPZ(/home/ubuntu/dmy/runs/stage3_ft/offline_eval/lpscl/pred_mace_mpa0_zs.npz)

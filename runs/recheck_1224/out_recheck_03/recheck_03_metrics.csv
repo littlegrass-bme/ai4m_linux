@@ -1,0 +1,25 @@
+﻿dataset,subset,frames,model,Li_atoms,RMSE_meV_A,ref_RMS_meV_A,relative_RMS_pct,ckpt_sha256_prefix,status
+lisips,all,150,orb_v3_omat_zs,13500,18.1165,478.2038,3.7884,,OK
+lisips,LiSiPS_400,75,orb_v3_omat_zs,12000,18.3908,485.0265,3.7917,,OK
+lisips,LiSiPS_50,75,orb_v3_omat_zs,1500,15.7511,419.6477,3.7534,,OK
+lisips,all,150,sevenn_l3i5_zs,13500,66.3682,478.2038,13.8786,,OK
+lisips,LiSiPS_400,75,sevenn_l3i5_zs,12000,67.2551,485.0265,13.8663,,OK
+lisips,LiSiPS_50,75,sevenn_l3i5_zs,1500,58.7926,419.6477,14.01,,OK
+lisips,all,150,sevenn_ompa_ft,13500,50.513,478.2038,10.5631,77b5af585399d8e6,OK
+lisips,LiSiPS_400,75,sevenn_ompa_ft,12000,50.9872,485.0265,10.5123,77b5af585399d8e6,OK
+lisips,LiSiPS_50,75,sevenn_ompa_ft,1500,46.5459,419.6477,11.0917,77b5af585399d8e6,OK
+lisips,all,150,mace_omat0_zs,13500,41.3148,478.2038,8.6396,,OK
+lisips,LiSiPS_400,75,mace_omat0_zs,12000,42.2235,485.0265,8.7054,,OK
+lisips,LiSiPS_50,75,mace_omat0_zs,1500,33.1602,419.6477,7.9019,,OK
+lisips,all,150,mace_omat0_ft,,,,,da5d9b08c147155a,ValueError: 14 is not in list
+lisips,all,150,mace_omat0_rand_ft,,,,,160d474a173983f7,ValueError: 14 is not in list
+lisips,all,150,mace_mpa0_zs,13500,72.7303,478.2038,15.2091,,OK
+lisips,LiSiPS_400,75,mace_mpa0_zs,12000,73.2245,485.0265,15.097,,OK
+lisips,LiSiPS_50,75,mace_mpa0_zs,1500,68.6482,419.6477,16.3585,,OK
+lisips,all,150,mace_mpa0_ft,,,,,865690f54c5b8844,ValueError: 14 is not in list
+lisips,all,150,mattersim_5m_zs,13500,77.46,478.2038,16.1981,,OK
+lisips,LiSiPS_400,75,mattersim_5m_zs,12000,78.446,485.0265,16.1735,,OK
+lisips,LiSiPS_50,75,mattersim_5m_zs,1500,69.0674,419.6477,16.4584,,OK
+lisips,all,150,mattersim_5m_ft,13500,86.9939,478.2038,18.1918,facfdaef9e8eca14,OK
+lisips,LiSiPS_400,75,mattersim_5m_ft,12000,87.0316,485.0265,17.9437,facfdaef9e8eca14,OK
+lisips,LiSiPS_50,75,mattersim_5m_ft,1500,86.6914,419.6477,20.6581,facfdaef9e8eca14,OK

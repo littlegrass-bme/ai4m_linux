@@ -1,0 +1,8 @@
+﻿dataset,subset,frames,model,model_type,Li_atoms,RMSE_meV_A,ref_RMS_meV_A,relative_RMS_pct,P99_meV_A,ckpt_sha256_prefix,status,error
+lgps,lgps_50,75,pet_omat_s_zs,pet_omat_s,1500,12.1164,408.8656,2.9634,50.0989,7fc9c9158a6d39c4,OK,
+lgps,lgps_400,75,pet_omat_s_zs,pet_omat_s,12000,18.7109,482.8521,3.8751,78.8886,7fc9c9158a6d39c4,OK,
+lisips,lisips_50,75,pet_omat_s_zs,pet_omat_s,1500,13.8805,419.6477,3.3077,66.102,7fc9c9158a6d39c4,OK,
+lisips,lisips_400,75,pet_omat_s_zs,pet_omat_s,12000,17.6553,485.0265,3.6401,70.1197,7fc9c9158a6d39c4,OK,
+lpscl,lpscl_36,36,pet_omat_s_zs,pet_omat_s,864,10.6511,414.7743,2.5679,38.9315,7fc9c9158a6d39c4,OK,
+lpscl,lpscl_rich_164,164,pet_omat_s_zs,pet_omat_s,21246,31.5878,348.2297,9.071,152.6991,7fc9c9158a6d39c4,OK,
+llzo,llzo_200,200,pet_omat_s_zs,pet_omat_s,9640,15.5604,628.6908,2.4751,53.7784,7fc9c9158a6d39c4,OK,

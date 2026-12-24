@@ -1,0 +1,125 @@
+{
+  "run_tag": "pet_omat_s_zs",
+  "model_type": "pet_omat_s",
+  "ckpt": "/home/ubuntu/.cache/huggingface/hub/models--lab-cosmo--upet/snapshots/ee840128e3f6d8bf1bc47963950939174643ee41/models/pet-omat-s-v1.0.0.ckpt",
+  "struct": "/home/ubuntu/dmy/data/processed/lgps_md_100.cif",
+  "temps_K": [
+    700,
+    900,
+    1100,
+    1300
+  ],
+  "seeds": [
+    42
+  ],
+  "duration_ps": 100.0,
+  "dt_fs": 2.0,
+  "interval": 25,
+  "equil_ps": 10.0,
+  "drift_mode": "host",
+  "primary_window_ps": "[15,65]",
+  "note": "No matched AIMD reference D exists; diffusion accuracy is intentionally not reported.",
+  "temp_summary": {
+    "700": {
+      "n_seeds": 1,
+      "D_mean_1e5_cm2_s": 1.11133,
+      "D_std_1e5_cm2_s": 0.0,
+      "r_min_lower_bound_a": 1.8657
+    },
+    "900": {
+      "n_seeds": 1,
+      "D_mean_1e5_cm2_s": 1.5409,
+      "D_std_1e5_cm2_s": 0.0,
+      "r_min_lower_bound_a": 1.8514
+    },
+    "1100": {
+      "n_seeds": 1,
+      "D_mean_1e5_cm2_s": 3.99294,
+      "D_std_1e5_cm2_s": 0.0,
+      "r_min_lower_bound_a": 1.8006
+    },
+    "1300": {
+      "n_seeds": 1,
+      "D_mean_1e5_cm2_s": 4.84138,
+      "D_std_1e5_cm2_s": 0.0,
+      "r_min_lower_bound_a": 1.8175
+    }
+  },
+  "arrhenius": {
+    "Ea_eV": 0.20601,
+    "D0_1e5_cm2_s": 29.84165,
+    "r2": 0.911314,
+    "n_temps": 4
+  },
+  "r_min_1300K_lower_bound_a": 1.8175,
+  "runs": [
+    {
+      "run_tag": "pet_omat_s_zs",
+      "model_type": "pet_omat_s",
+      "temp_k": 700,
+      "seed": 42,
+      "n_atoms": 100,
+      "n_li": 40,
+      "n_frames": 2001,
+      "total_ps": 100.0,
+      "eff_prod_ps": 90.0,
+      "primary_window_ps": "[15,65]",
+      "D_1e5_cm2_s": 1.11133,
+      "r2": 0.995271,
+      "sens_min_1e5": 0.9254,
+      "sens_max_1e5": 1.19943,
+      "r_min_a": 1.8657
+    },
+    {
+      "run_tag": "pet_omat_s_zs",
+      "model_type": "pet_omat_s",
+      "temp_k": 900,
+      "seed": 42,
+      "n_atoms": 100,
+      "n_li": 40,
+      "n_frames": 2001,
+      "total_ps": 100.0,
+      "eff_prod_ps": 90.0,
+      "primary_window_ps": "[15,65]",
+      "D_1e5_cm2_s": 1.5409,
+      "r2": 0.998374,
+      "sens_min_1e5": 1.46698,
+      "sens_max_1e5": 1.5409,
+      "r_min_a": 1.8514
+    },
+    {
+      "run_tag": "pet_omat_s_zs",
+      "model_type": "pet_omat_s",
+      "temp_k": 1100,
+      "seed": 42,
+      "n_atoms": 100,
+      "n_li": 40,
+      "n_frames": 2001,
+      "total_ps": 100.0,
+      "eff_prod_ps": 90.0,
+      "primary_window_ps": "[15,65]",
+      "D_1e5_cm2_s": 3.99294,
+      "r2": 0.998827,
+      "sens_min_1e5": 3.82515,
+      "sens_max_1e5": 3.99294,
+      "r_min_a": 1.8006
+    },
+    {
+      "run_tag": "pet_omat_s_zs",
+      "model_type": "pet_omat_s",
+      "temp_k": 1300,
+      "seed": 42,
+      "n_atoms": 100,
+      "n_li": 40,
+      "n_frames": 2001,
+      "total_ps": 100.0,
+      "eff_prod_ps": 90.0,
+      "primary_window_ps": "[15,65]",
+      "D_1e5_cm2_s": 4.84138,
+      "r2": 0.998027,
+      "sens_min_1e5": 4.61539,
+      "sens_max_1e5": 5.05114,
+      "r_min_a": 1.8175
+    }
+  ]
+}

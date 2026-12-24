@@ -1,0 +1,91 @@
+{
+  "env_group": "mattersim2",
+  "rows": [
+    {
+      "dataset": "lisips",
+      "subset": "all",
+      "frames": 150,
+      "model": "mattersim_5m_zs",
+      "Li_atoms": 13500,
+      "RMSE_meV_A": 77.46,
+      "ref_RMS_meV_A": 478.2038,
+      "relative_RMS_pct": 16.1981,
+      "ckpt_sha256_prefix": "",
+      "status": "OK"
+    },
+    {
+      "dataset": "lisips",
+      "subset": "LiSiPS_400",
+      "frames": 75,
+      "model": "mattersim_5m_zs",
+      "Li_atoms": 12000,
+      "RMSE_meV_A": 78.446,
+      "ref_RMS_meV_A": 485.0265,
+      "relative_RMS_pct": 16.1735,
+      "ckpt_sha256_prefix": "",
+      "status": "OK"
+    },
+    {
+      "dataset": "lisips",
+      "subset": "LiSiPS_50",
+      "frames": 75,
+      "model": "mattersim_5m_zs",
+      "Li_atoms": 1500,
+      "RMSE_meV_A": 69.0674,
+      "ref_RMS_meV_A": 419.6477,
+      "relative_RMS_pct": 16.4584,
+      "ckpt_sha256_prefix": "",
+      "status": "OK"
+    },
+    {
+      "dataset": "lisips",
+      "subset": "all",
+      "frames": 150,
+      "model": "mattersim_5m_ft",
+      "Li_atoms": 13500,
+      "RMSE_meV_A": 86.9939,
+      "ref_RMS_meV_A": 478.2038,
+      "relative_RMS_pct": 18.1918,
+      "ckpt_sha256_prefix": "facfdaef9e8eca14",
+      "status": "OK"
+    },
+    {
+      "dataset": "lisips",
+      "subset": "LiSiPS_400",
+      "frames": 75,
+      "model": "mattersim_5m_ft",
+      "Li_atoms": 12000,
+      "RMSE_meV_A": 87.0316,
+      "ref_RMS_meV_A": 485.0265,
+      "relative_RMS_pct": 17.9437,
+      "ckpt_sha256_prefix": "facfdaef9e8eca14",
+      "status": "OK"
+    },
+    {
+      "dataset": "lisips",
+      "subset": "LiSiPS_50",
+      "frames": 75,
+      "model": "mattersim_5m_ft",
+      "Li_atoms": 1500,
+      "RMSE_meV_A": 86.6914,
+      "ref_RMS_meV_A": 419.6477,
+      "relative_RMS_pct": 20.6581,
+      "ckpt_sha256_prefix": "facfdaef9e8eca14",
+      "status": "OK"
+    }
+  ],
+  "models_meta": {
+    "mattersim_5m_zs": {
+      "status": "OK",
+      "elapsed_sec": 10.0,
+      "load_path": "MatterSim-v1.0.0-5M.pth",
+      "ckpt_sha256": null
+    },
+    "mattersim_5m_ft": {
+      "status": "OK",
+      "elapsed_sec": 6.47,
+      "load_path": "/home/ubuntu/dmy/models/stage3_ft/mattersim_5m/last_model.pth",
+      "ckpt_sha256": "facfdaef9e8eca14ec1aa107120563eb8a0feb9ae7bc7e5b0a35b6b293a3eedc"
+    }
+  }
+}

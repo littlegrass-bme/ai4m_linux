@@ -1,0 +1,125 @@
+{
+  "run_tag": "s4_low_lr_short",
+  "model_type": "mace",
+  "ckpt": "/home/ubuntu/dmy/stage4_single_ft/out_stage4_ft/low_lr_short/models/s4_low_lr_short.model",
+  "struct": "/home/ubuntu/dmy/data/processed/lgps_md_100.cif",
+  "temps_K": [
+    700,
+    900,
+    1100,
+    1300
+  ],
+  "seeds": [
+    42
+  ],
+  "duration_ps": 100.0,
+  "dt_fs": 2.0,
+  "interval": 25,
+  "equil_ps": 10.0,
+  "drift_mode": "host",
+  "primary_window_ps": "[15,65]",
+  "note": "No matched AIMD reference D exists; diffusion accuracy is intentionally not reported.",
+  "temp_summary": {
+    "700": {
+      "n_seeds": 1,
+      "D_mean_1e5_cm2_s": 0.76876,
+      "D_std_1e5_cm2_s": 0.0,
+      "r_min_lower_bound_a": 1.8553
+    },
+    "900": {
+      "n_seeds": 1,
+      "D_mean_1e5_cm2_s": 1.62417,
+      "D_std_1e5_cm2_s": 0.0,
+      "r_min_lower_bound_a": 1.8147
+    },
+    "1100": {
+      "n_seeds": 1,
+      "D_mean_1e5_cm2_s": 3.04722,
+      "D_std_1e5_cm2_s": 0.0,
+      "r_min_lower_bound_a": 1.8428
+    },
+    "1300": {
+      "n_seeds": 1,
+      "D_mean_1e5_cm2_s": 4.73895,
+      "D_std_1e5_cm2_s": 0.0,
+      "r_min_lower_bound_a": 1.8016
+    }
+  },
+  "arrhenius": {
+    "Ea_eV": 0.2374,
+    "D0_1e5_cm2_s": 37.64057,
+    "r2": 0.994131,
+    "n_temps": 4
+  },
+  "r_min_1300K_lower_bound_a": 1.8016,
+  "runs": [
+    {
+      "run_tag": "s4_low_lr_short",
+      "model_type": "mace",
+      "temp_k": 700,
+      "seed": 42,
+      "n_atoms": 100,
+      "n_li": 40,
+      "n_frames": 2001,
+      "total_ps": 100.0,
+      "eff_prod_ps": 90.0,
+      "primary_window_ps": "[15,65]",
+      "D_1e5_cm2_s": 0.76876,
+      "r2": 0.996645,
+      "sens_min_1e5": 0.76876,
+      "sens_max_1e5": 0.80195,
+      "r_min_a": 1.8553
+    },
+    {
+      "run_tag": "s4_low_lr_short",
+      "model_type": "mace",
+      "temp_k": 900,
+      "seed": 42,
+      "n_atoms": 100,
+      "n_li": 40,
+      "n_frames": 2001,
+      "total_ps": 100.0,
+      "eff_prod_ps": 90.0,
+      "primary_window_ps": "[15,65]",
+      "D_1e5_cm2_s": 1.62417,
+      "r2": 0.999345,
+      "sens_min_1e5": 1.59825,
+      "sens_max_1e5": 1.62417,
+      "r_min_a": 1.8147
+    },
+    {
+      "run_tag": "s4_low_lr_short",
+      "model_type": "mace",
+      "temp_k": 1100,
+      "seed": 42,
+      "n_atoms": 100,
+      "n_li": 40,
+      "n_frames": 2001,
+      "total_ps": 100.0,
+      "eff_prod_ps": 90.0,
+      "primary_window_ps": "[15,65]",
+      "D_1e5_cm2_s": 3.04722,
+      "r2": 0.998288,
+      "sens_min_1e5": 2.63889,
+      "sens_max_1e5": 3.12153,
+      "r_min_a": 1.8428
+    },
+    {
+      "run_tag": "s4_low_lr_short",
+      "model_type": "mace",
+      "temp_k": 1300,
+      "seed": 42,
+      "n_atoms": 100,
+      "n_li": 40,
+      "n_frames": 2001,
+      "total_ps": 100.0,
+      "eff_prod_ps": 90.0,
+      "primary_window_ps": "[15,65]",
+      "D_1e5_cm2_s": 4.73895,
+      "r2": 0.999305,
+      "sens_min_1e5": 4.63325,
+      "sens_max_1e5": 5.05615,
+      "r_min_a": 1.8016
+    }
+  ]
+}

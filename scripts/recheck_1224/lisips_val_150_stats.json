@@ -1,0 +1,30 @@
+{
+  "parquet": "D:\\大三上\\人工智能与材料科学\\期末项目\\output\\同骨架真值核查_1224\\LiSiPS_SSE_PBE_co_0.parquet",
+  "out_extxyz": "D:\\大三上\\人工智能与材料科学\\期末项目\\output\\多模型微调核对_1224\\helium\\lisips_val_150.extxyz",
+  "raw_rows": 9167,
+  "duplicates_removed": 17,
+  "ge_frames": 0,
+  "non_lisips_frames": 0,
+  "formula_counts_raw": {
+    "Li10P2S12Si": 9167
+  },
+  "unique_counts_by_size": {
+    "50": 4457,
+    "400": 4693
+  },
+  "selected_total": 150,
+  "selected_by_size": {
+    "50": 75,
+    "400": 75
+  },
+  "li_ref_rms_mev_a": {
+    "all_150": 478.2038,
+    "size_50": 419.6477,
+    "size_400": 485.0265
+  },
+  "cell_c_over_a": {
+    "min": 1.435174,
+    "median": 1.435175,
+    "max": 1.435175
+  }
+}

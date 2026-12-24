@@ -1,0 +1,360 @@
+{
+  "project_root": "/home/ubuntu/dmy",
+  "input_extxyz": "/home/ubuntu/dmy/recheck_1224/lisips_val_150.extxyz",
+  "models_meta": {
+    "orb_v3_omat_zs": {
+      "status": "OK",
+      "elapsed_sec": 18.84
+    },
+    "sevenn_l3i5_zs": {
+      "status": "OK",
+      "elapsed_sec": 18.32
+    },
+    "sevenn_ompa_ft": {
+      "status": "OK",
+      "elapsed_sec": 14.64,
+      "checkpoint_path": "/home/ubuntu/dmy/models/stage3_ft/sevenn_ompa/sevenn_ompa_ft.pt",
+      "ckpt_sha256": "77b5af585399d8e6a2acd70e4593480c3b5a800e4b618917015d7d085058d70d"
+    },
+    "mace_omat0_zs": {
+      "status": "OK",
+      "elapsed_sec": 6.79
+    },
+    "mace_omat0_ft": {
+      "checkpoint_path": "/home/ubuntu/dmy/models/stage3_ft/mace_omat0/models/ft_mace_omat0.model",
+      "ckpt_sha256": "da5d9b08c147155a9ed5cae3cac874886bddd8e444485378fd4c1682bf8071cb",
+      "atomic_numbers": [
+        3,
+        15,
+        16,
+        32
+      ],
+      "supports_si_14": false,
+      "n_elements": 4,
+      "status": "FAILED",
+      "error": "ValueError: 14 is not in list"
+    },
+    "mace_omat0_rand_ft": {
+      "checkpoint_path": "/home/ubuntu/dmy/models/stage3_ft/mace_omat0_rand/models/ft_mace_omat0_rand.model",
+      "ckpt_sha256": "160d474a173983f784cb35d61950f9e634ee274cd6da4997821446b972dc90f9",
+      "atomic_numbers": [
+        3,
+        15,
+        16,
+        32
+      ],
+      "supports_si_14": false,
+      "n_elements": 4,
+      "status": "FAILED",
+      "error": "ValueError: 14 is not in list"
+    },
+    "mace_mpa0_zs": {
+      "status": "OK",
+      "elapsed_sec": 6.27
+    },
+    "mace_mpa0_ft": {
+      "checkpoint_path": "/home/ubuntu/dmy/models/stage3_ft/mace_mpa0/models/ft_mace_mpa0.model",
+      "ckpt_sha256": "865690f54c5b8844e7d858676b91c324a33ab1a6cfc91e59ca0e800815dc0093",
+      "atomic_numbers": [
+        3,
+        15,
+        16,
+        32
+      ],
+      "supports_si_14": false,
+      "n_elements": 4,
+      "status": "FAILED",
+      "error": "ValueError: 14 is not in list"
+    },
+    "mattersim_5m_zs": {
+      "status": "OK",
+      "elapsed_sec": 10.0,
+      "load_path": "MatterSim-v1.0.0-5M.pth",
+      "ckpt_sha256": null
+    },
+    "mattersim_5m_ft": {
+      "status": "OK",
+      "elapsed_sec": 6.47,
+      "load_path": "/home/ubuntu/dmy/models/stage3_ft/mattersim_5m/last_model.pth",
+      "ckpt_sha256": "facfdaef9e8eca14ec1aa107120563eb8a0feb9ae7bc7e5b0a35b6b293a3eedc"
+    }
+  },
+  "rows": [
+    {
+      "dataset": "lisips",
+      "subset": "all",
+      "frames": 150,
+      "model": "orb_v3_omat_zs",
+      "Li_atoms": 13500,
+      "RMSE_meV_A": 18.1165,
+      "ref_RMS_meV_A": 478.2038,
+      "relative_RMS_pct": 3.7884,
+      "ckpt_sha256_prefix": "",
+      "status": "OK"
+    },
+    {
+      "dataset": "lisips",
+      "subset": "LiSiPS_400",
+      "frames": 75,
+      "model": "orb_v3_omat_zs",
+      "Li_atoms": 12000,
+      "RMSE_meV_A": 18.3908,
+      "ref_RMS_meV_A": 485.0265,
+      "relative_RMS_pct": 3.7917,
+      "ckpt_sha256_prefix": "",
+      "status": "OK"
+    },
+    {
+      "dataset": "lisips",
+      "subset": "LiSiPS_50",
+      "frames": 75,
+      "model": "orb_v3_omat_zs",
+      "Li_atoms": 1500,
+      "RMSE_meV_A": 15.7511,
+      "ref_RMS_meV_A": 419.6477,
+      "relative_RMS_pct": 3.7534,
+      "ckpt_sha256_prefix": "",
+      "status": "OK"
+    },
+    {
+      "dataset": "lisips",
+      "subset": "all",
+      "frames": 150,
+      "model": "sevenn_l3i5_zs",
+      "Li_atoms": 13500,
+      "RMSE_meV_A": 66.3682,
+      "ref_RMS_meV_A": 478.2038,
+      "relative_RMS_pct": 13.8786,
+      "ckpt_sha256_prefix": "",
+      "status": "OK"
+    },
+    {
+      "dataset": "lisips",
+      "subset": "LiSiPS_400",
+      "frames": 75,
+      "model": "sevenn_l3i5_zs",
+      "Li_atoms": 12000,
+      "RMSE_meV_A": 67.2551,
+      "ref_RMS_meV_A": 485.0265,
+      "relative_RMS_pct": 13.8663,
+      "ckpt_sha256_prefix": "",
+      "status": "OK"
+    },
+    {
+      "dataset": "lisips",
+      "subset": "LiSiPS_50",
+      "frames": 75,
+      "model": "sevenn_l3i5_zs",
+      "Li_atoms": 1500,
+      "RMSE_meV_A": 58.7926,
+      "ref_RMS_meV_A": 419.6477,
+      "relative_RMS_pct": 14.01,
+      "ckpt_sha256_prefix": "",
+      "status": "OK"
+    },
+    {
+      "dataset": "lisips",
+      "subset": "all",
+      "frames": 150,
+      "model": "sevenn_ompa_ft",
+      "Li_atoms": 13500,
+      "RMSE_meV_A": 50.513,
+      "ref_RMS_meV_A": 478.2038,
+      "relative_RMS_pct": 10.5631,
+      "ckpt_sha256_prefix": "77b5af585399d8e6",
+      "status": "OK"
+    },
+    {
+      "dataset": "lisips",
+      "subset": "LiSiPS_400",
+      "frames": 75,
+      "model": "sevenn_ompa_ft",
+      "Li_atoms": 12000,
+      "RMSE_meV_A": 50.9872,
+      "ref_RMS_meV_A": 485.0265,
+      "relative_RMS_pct": 10.5123,
+      "ckpt_sha256_prefix": "77b5af585399d8e6",
+      "status": "OK"
+    },
+    {
+      "dataset": "lisips",
+      "subset": "LiSiPS_50",
+      "frames": 75,
+      "model": "sevenn_ompa_ft",
+      "Li_atoms": 1500,
+      "RMSE_meV_A": 46.5459,
+      "ref_RMS_meV_A": 419.6477,
+      "relative_RMS_pct": 11.0917,
+      "ckpt_sha256_prefix": "77b5af585399d8e6",
+      "status": "OK"
+    },
+    {
+      "dataset": "lisips",
+      "subset": "all",
+      "frames": 150,
+      "model": "mace_omat0_zs",
+      "Li_atoms": 13500,
+      "RMSE_meV_A": 41.3148,
+      "ref_RMS_meV_A": 478.2038,
+      "relative_RMS_pct": 8.6396,
+      "ckpt_sha256_prefix": "",
+      "status": "OK"
+    },
+    {
+      "dataset": "lisips",
+      "subset": "LiSiPS_400",
+      "frames": 75,
+      "model": "mace_omat0_zs",
+      "Li_atoms": 12000,
+      "RMSE_meV_A": 42.2235,
+      "ref_RMS_meV_A": 485.0265,
+      "relative_RMS_pct": 8.7054,
+      "ckpt_sha256_prefix": "",
+      "status": "OK"
+    },
+    {
+      "dataset": "lisips",
+      "subset": "LiSiPS_50",
+      "frames": 75,
+      "model": "mace_omat0_zs",
+      "Li_atoms": 1500,
+      "RMSE_meV_A": 33.1602,
+      "ref_RMS_meV_A": 419.6477,
+      "relative_RMS_pct": 7.9019,
+      "ckpt_sha256_prefix": "",
+      "status": "OK"
+    },
+    {
+      "dataset": "lisips",
+      "subset": "all",
+      "frames": 150,
+      "model": "mace_omat0_ft",
+      "ckpt_sha256_prefix": "da5d9b08c147155a",
+      "status": "ValueError: 14 is not in list"
+    },
+    {
+      "dataset": "lisips",
+      "subset": "all",
+      "frames": 150,
+      "model": "mace_omat0_rand_ft",
+      "ckpt_sha256_prefix": "160d474a173983f7",
+      "status": "ValueError: 14 is not in list"
+    },
+    {
+      "dataset": "lisips",
+      "subset": "all",
+      "frames": 150,
+      "model": "mace_mpa0_zs",
+      "Li_atoms": 13500,
+      "RMSE_meV_A": 72.7303,
+      "ref_RMS_meV_A": 478.2038,
+      "relative_RMS_pct": 15.2091,
+      "ckpt_sha256_prefix": "",
+      "status": "OK"
+    },
+    {
+      "dataset": "lisips",
+      "subset": "LiSiPS_400",
+      "frames": 75,
+      "model": "mace_mpa0_zs",
+      "Li_atoms": 12000,
+      "RMSE_meV_A": 73.2245,
+      "ref_RMS_meV_A": 485.0265,
+      "relative_RMS_pct": 15.097,
+      "ckpt_sha256_prefix": "",
+      "status": "OK"
+    },
+    {
+      "dataset": "lisips",
+      "subset": "LiSiPS_50",
+      "frames": 75,
+      "model": "mace_mpa0_zs",
+      "Li_atoms": 1500,
+      "RMSE_meV_A": 68.6482,
+      "ref_RMS_meV_A": 419.6477,
+      "relative_RMS_pct": 16.3585,
+      "ckpt_sha256_prefix": "",
+      "status": "OK"
+    },
+    {
+      "dataset": "lisips",
+      "subset": "all",
+      "frames": 150,
+      "model": "mace_mpa0_ft",
+      "ckpt_sha256_prefix": "865690f54c5b8844",
+      "status": "ValueError: 14 is not in list"
+    },
+    {
+      "dataset": "lisips",
+      "subset": "all",
+      "frames": 150,
+      "model": "mattersim_5m_zs",
+      "Li_atoms": 13500,
+      "RMSE_meV_A": 77.46,
+      "ref_RMS_meV_A": 478.2038,
+      "relative_RMS_pct": 16.1981,
+      "ckpt_sha256_prefix": "",
+      "status": "OK"
+    },
+    {
+      "dataset": "lisips",
+      "subset": "LiSiPS_400",
+      "frames": 75,
+      "model": "mattersim_5m_zs",
+      "Li_atoms": 12000,
+      "RMSE_meV_A": 78.446,
+      "ref_RMS_meV_A": 485.0265,
+      "relative_RMS_pct": 16.1735,
+      "ckpt_sha256_prefix": "",
+      "status": "OK"
+    },
+    {
+      "dataset": "lisips",
+      "subset": "LiSiPS_50",
+      "frames": 75,
+      "model": "mattersim_5m_zs",
+      "Li_atoms": 1500,
+      "RMSE_meV_A": 69.0674,
+      "ref_RMS_meV_A": 419.6477,
+      "relative_RMS_pct": 16.4584,
+      "ckpt_sha256_prefix": "",
+      "status": "OK"
+    },
+    {
+      "dataset": "lisips",
+      "subset": "all",
+      "frames": 150,
+      "model": "mattersim_5m_ft",
+      "Li_atoms": 13500,
+      "RMSE_meV_A": 86.9939,
+      "ref_RMS_meV_A": 478.2038,
+      "relative_RMS_pct": 18.1918,
+      "ckpt_sha256_prefix": "facfdaef9e8eca14",
+      "status": "OK"
+    },
+    {
+      "dataset": "lisips",
+      "subset": "LiSiPS_400",
+      "frames": 75,
+      "model": "mattersim_5m_ft",
+      "Li_atoms": 12000,
+      "RMSE_meV_A": 87.0316,
+      "ref_RMS_meV_A": 485.0265,
+      "relative_RMS_pct": 17.9437,
+      "ckpt_sha256_prefix": "facfdaef9e8eca14",
+      "status": "OK"
+    },
+    {
+      "dataset": "lisips",
+      "subset": "LiSiPS_50",
+      "frames": 75,
+      "model": "mattersim_5m_ft",
+      "Li_atoms": 1500,
+      "RMSE_meV_A": 86.6914,
+      "ref_RMS_meV_A": 419.6477,
+      "relative_RMS_pct": 20.6581,
+      "ckpt_sha256_prefix": "facfdaef9e8eca14",
+      "status": "OK"
+    }
+  ]
+}
