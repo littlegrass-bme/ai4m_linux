@@ -1,0 +1,9 @@
+{
+ "training": {"Li6PS5Cl":{"T":500,"exchange_percent":[0,50,100]},"Li6PS5I":{"T":500,"exchange_percent":[0,50,100]},"Li6PS5Br":{"T":650}},
+ "development_MVL":[11,493,51,52,53],
+ "primary":{"LGPS":[650,900,1150],"Li12Mg(P3S11)2":{"MVL":24,"T":[600,800]}},
+ "separate_checks":["LGPS1400","CrySF650"],
+ "supplement_MVL":[38,57,66],
+ "selection":"V1 rules: composition-weighted development log10 error, 120 vs 360",
+ "replication":"Primary outcomes: report V1 paired streams, then a second six-stream replicate for both models. Separate LGPS and Mg metrics."
+}

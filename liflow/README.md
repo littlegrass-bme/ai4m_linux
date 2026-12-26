@@ -2,6 +2,12 @@
 
 从 [LiFlow 通用模型](https://github.com/learningmatter-mit/liflow/tree/e6fc475361d046865f12cae1aee11c4f56c48d87) 出发，研究在含 PS₄ 的硫化物上续训能否改善其他组成的锂扩散预测。上游源码、权重及 [MIT 许可证](liflow_1224/liflow-src/LICENSE) 保留在 liflow_1224 下。
 
+## 最终模型 V1+
+
+[完整报告](PS4_final_report/报告.md) · [补充材料](PS4_final_report/补充材料.md) · [模型与推理代码](thiophosphate_v1plus/) · [复现说明](PS4_final_report/README.md)
+
+仅用三种硫银锗矿的 AIMD 续训。LGPS 三温配对误差由通用模型的 0.4612 降至 0.1046 dex。900 K 的总扩散量接近参考值，但方向偏好仍偏弱。下方早期版本采用不同测试集，指标分开解读。
+
 ## 模型与评测
 
 |版本|训练数据|四个测试组成的平均绝对对数误差（dex）|
@@ -10,7 +16,7 @@
 |[V1](thiophosphate/report.md)|Li₆PS₅Cl、Li₆PS₅I、Li₆PS₅Br 的 AIMD，留出 LGPS|0.1041|
 |[V2](thiophosphate_v2/report.md)|扩充 Cl、I 数据并加入 LGPS 的 AIMD|0.1085|
 
-以上指标使用 600、800 K 的 MVL 电导率换算参考值，拟合窗口为 10–30 ps。两个版本复用同一测试集。只比较扩散系数时，通用模型在开发集按温度校准后达到 0.0865 dex，详见[对照表](thiophosphate/summary.csv)。LGPS 迁移评测请用 V1。
+以上指标使用 600、800 K 的 MVL 电导率换算参考值，拟合窗口为 10–30 ps。两个版本复用同一测试集。只比较扩散系数时，通用模型在开发集按温度校准后达到 0.0865 dex，详见[对照表](thiophosphate/summary.csv)。最新 LGPS 迁移评测请用 V1+。
 
 ## 运行 V1
 
