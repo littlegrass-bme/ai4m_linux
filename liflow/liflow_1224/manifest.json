@@ -1,0 +1,98 @@
+{
+  "source": "https://zenodo.org/records/14889658/files/data.tar.gz.part.aa?download=1",
+  "bytes": "0-192937983",
+  "prefix_sha256": "a20254ce9d5ad854dfe4e691ad609b76514087187d12aa7b021e223c073edad4",
+  "inputs": {
+    "data/LGPS/positions_1400K.npz": "c494baf61d2ab1d93bc742db540aac4ff486b7194bbc961748669acac8885acf",
+    "data/LGPS/element_index.npy": "9e4f3394ad9005177709d812c1895d4d7cb30ba4220f3bfcc8340aca23c0b512",
+    "data/LGPS/positions_650K.npz": "64f9a5e4a19aff3220e0df15c165b5f7f8e9d2c312362379ccf2c8c31a20b440",
+    "data/LGPS/positions_1150K.npz": "1e9f14cb14c7fc8097341c53a1b675219e39de475e3a4ecd9ec13ecf90f9d7ff",
+    "data/LGPS/train_25ps.csv": "f733d4fa40ce17fb00e55e4d44b8c9390d5422feedc6488a4f626091c7ed1280",
+    "data/LGPS/positions_900K.npz": "5663f7b002e93a861888857c023e55f90f8709b5b18500ad68a29f520f445aaf",
+    "data/LGPS/Li10GeS2P12_AIMD_stoichiometric_650K_POSCAR.sid": "a75a93cad9127f95ab25ae859b935477e10683e81ae66720337443188ad33e52",
+    "CrySF 6031f4a XDATCAR": "a13745678bc071a3ecfc25e9127f33182db468ddf32a562dbb9e4ad084f782ea",
+    "Qi Zig_2 CIF": "aa7b960106601812e5f66f0098905c71af66e89d656797c1bad48048a4d9f195"
+  },
+  "sets": {
+    "LGPS650": {
+      "sha256": "a38d843a577fe285446c50c7b180c20c7ec4cea8a21ece212417cefd11cd5e81",
+      "frames": 9966,
+      "atoms": 200,
+      "K": 650,
+      "task": "source",
+      "dt_ps": 0.015
+    },
+    "LGPS1150": {
+      "sha256": "7937c7b0bf7880a16d0835d7863e1354e9019f84895c1ec06e4fc9a3e912d9fd",
+      "frames": 9737,
+      "atoms": 200,
+      "K": 1150,
+      "task": "source",
+      "dt_ps": 0.015
+    },
+    "LGPS900": {
+      "sha256": "b81d358b13c62f5167adab506125b7d7490343d13f803155cc6e282b785404ed",
+      "frames": 9840,
+      "atoms": 200,
+      "K": 900,
+      "task": "interpolate",
+      "dt_ps": 0.015
+    },
+    "LGPS1400": {
+      "sha256": "4fa6c4b1b339659c5519cc9986fe0411616d5bb1d9673560bd41af9969ee3bd9",
+      "frames": 9586,
+      "atoms": 200,
+      "K": 1400,
+      "task": "extrapolate",
+      "dt_ps": 0.015
+    },
+    "CrySF650": {
+      "sha256": "caadc3137da67bb71fe7517f287b275d7ddabe6fe17e1b298ea156db5dc03041",
+      "frames": 13333,
+      "atoms": 50,
+      "K": 650,
+      "task": "cell_and_occupation",
+      "dt_ps": 0.015
+    },
+    "Zig650": {
+      "sha256": "e4194baac66011b7c8488496c66702dccd2d68c309cb174cf7972ad8fac595ba",
+      "frames": 1,
+      "atoms": 50,
+      "K": 650,
+      "task": "different_order_literature_D",
+      "dt_ps": 0.015
+    },
+    "Zig700": {
+      "sha256": "d2a22f6ba2c8cd6630af24914bb33066174c8cfca7ee49733b4d980cac8daa08",
+      "frames": 1,
+      "atoms": 50,
+      "K": 700,
+      "task": "different_order_literature_D",
+      "dt_ps": 0.015
+    },
+    "Zig800": {
+      "sha256": "235ee5250273380e3c346aad52c6d1a8cfb1a939893653c002d0b5715b36566b",
+      "frames": 1,
+      "atoms": 50,
+      "K": 800,
+      "task": "different_order_literature_D",
+      "dt_ps": 0.015
+    },
+    "Sn650": {
+      "sha256": "ba6f52aa38bc51c2bfcd571e9422784b05a819cf6ab3947e9c71bee02b7ee0d7",
+      "frames": 1,
+      "atoms": 50,
+      "K": 650,
+      "task": "fixed_geometry_substitution_probe_no_label",
+      "dt_ps": 0.015
+    },
+    "Si650": {
+      "sha256": "73f82b0764158d2a19ceb736b94e92191c15848843ee5f8c0c480fd6c3fa4568",
+      "frames": 1,
+      "atoms": 50,
+      "K": 650,
+      "task": "fixed_geometry_substitution_probe_no_label",
+      "dt_ps": 0.015
+    }
+  }
+}
