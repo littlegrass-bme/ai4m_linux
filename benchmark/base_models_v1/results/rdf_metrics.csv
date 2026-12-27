@@ -1,0 +1,10 @@
+RDF_pair,element,model,n_radial_bins,r_min_A,r_max_A,L1_mean_abs_delta_g,L2_RMSE_delta_g,max_abs_delta_g,mean_signed_delta_g,window_ps,frames_per_curve,model_seeds,ci_available
+Li-S,Li,MACE-MP-0,80,0.025,3.975,0.05740397044994261,0.12124174587508449,0.5504956518324904,0.0014171273789232914,3.99,134,1,false - only one RDF curve per model in the archived evidence
+Li-S,Li,CHGNet,80,0.025,3.975,0.13172590778202828,0.2679438553708712,0.8713794125188206,-0.0009119541137345408,3.99,134,1,false - only one RDF curve per model in the archived evidence
+Li-S,Li,M3GNet,80,0.025,3.975,0.1591055188609724,0.289461145096075,1.1339869067025745,0.006583906750685764,3.99,134,1,false - only one RDF curve per model in the archived evidence
+P-S,P,MACE-MP-0,80,0.025,3.975,0.10613840396846674,0.3301592254244963,2.09446383284822,0.0014224244382587902,3.99,134,1,false - only one RDF curve per model in the archived evidence
+P-S,P,CHGNet,80,0.025,3.975,0.08765752807589303,0.283143977407209,1.8128258156821815,-0.0008755544484448762,3.99,134,1,false - only one RDF curve per model in the archived evidence
+P-S,P,M3GNet,80,0.025,3.975,0.18334185719450896,0.5996597871809903,3.566249228903729,-0.0015457674596845994,3.99,134,1,false - only one RDF curve per model in the archived evidence
+Ge-S,Ge,MACE-MP-0,80,0.025,3.975,0.12137765233489377,0.3310476348322532,2.116988535218166,0.004491732305858387,3.99,134,1,false - only one RDF curve per model in the archived evidence
+Ge-S,Ge,CHGNet,80,0.025,3.975,0.10216133435372418,0.28544262004466386,1.8708270776346598,0.006158567484189919,3.99,134,1,false - only one RDF curve per model in the archived evidence
+Ge-S,Ge,M3GNet,80,0.025,3.975,0.21626436842356353,0.5756014268638537,2.8554729079686894,-0.0006581685559477523,3.99,134,1,false - only one RDF curve per model in the archived evidence

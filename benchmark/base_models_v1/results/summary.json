@@ -1,0 +1,21 @@
+{
+  "models": {
+    "mace": "MACE-MP-0",
+    "chgnet": "CHGNet",
+    "m3gnet": "M3GNet"
+  },
+  "static_rows": 6,
+  "nve_rows": 9,
+  "md_rows": 48,
+  "rdf_rows": 9,
+  "direction_rows": 6,
+  "element_rows": 4,
+  "transport_rows": 11,
+  "activation_rows": 6,
+  "coverage_rows": 10,
+  "source_commits": {
+    "round2": "3155da5",
+    "ensemble_audit": "cbae3af"
+  },
+  "principle": "No imputed error bars. Unavailable uncertainty is marked in coverage.csv."
+}
