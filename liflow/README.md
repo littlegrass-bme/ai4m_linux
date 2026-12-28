@@ -1,5 +1,13 @@
 # LiFlow 硫化物电解质实验
 
+## V1+ 课程报告与 10 分钟汇报
+
+[课程报告 PDF](PS4_final_report/course/LiFlow_V1plus_course.pdf) · [在线阅读](PS4_final_report/course/课程报告.md) · [结果与复核脚本](PS4_final_report/course/)
+
+[汇报 PPTX](PS4_final_report/slides/LiFlow_V1plus_10min_v3.pptx) · [幻灯片 PDF](PS4_final_report/slides/LiFlow_V1plus_10min_v3.pdf)
+
+课程版以 V1+ 跨组成迁移为主线，附录收录分温消融、拟合窗口复核与未采用的训练方案。幻灯片文件名中的 v3 表示排版版本，汇报模型为 V1+。
+
 从 [LiFlow 通用模型](https://github.com/learningmatter-mit/liflow/tree/e6fc475361d046865f12cae1aee11c4f56c48d87) 出发，研究在含 PS₄ 的硫化物上续训能否改善其他组成的锂扩散预测。上游源码、权重及 [MIT 许可证](liflow_1224/liflow-src/LICENSE) 保留在 liflow_1224 下。
 
 ## 最终模型 V1+
