@@ -1,0 +1,48 @@
+{
+  "name": "wh_project base-model five-level evidence audit",
+  "version": "v1",
+  "status": "partial_evidence_limited",
+  "prepared": "2026-12-28",
+  "models": ["MACE-MP-0", "CHGNet", "M3GNet"],
+  "primary_material": "LGPS",
+  "secondary_material": "beta-Li3PS4 (MD stability only)",
+  "source_snapshot": {
+    "repository": "shuimoniang/wh_project",
+    "round2_commit": "3155da5fff378df86e782c58ab50f2b0d3e80d12",
+    "ensemble_audit_commit": "cbae3af66ab81459dd23573c41aaf4320d4386bc"
+  },
+  "production_counts": {
+    "main_90": {"MACE-MP-0": "13/30", "CHGNet": "14/30", "M3GNet": "0/30"},
+    "all_99": {"MACE-MP-0": "16/33", "CHGNet": "16/33", "M3GNet": "0/33"},
+    "LGPS_qi_plus_650": {"MACE-MP-0": "11/18", "CHGNet": "16/18", "M3GNet": "0/18"},
+    "beta_Li3PS4": {"MACE-MP-0": "5/15", "CHGNet": "0/15", "M3GNet": "0/15"}
+  },
+  "headline_results": {
+    "static_400_atom_RMSE_all_Li_host_meV_per_A": {
+      "MACE-MP-0": [245.2, 112.4, 302.9],
+      "CHGNet": [316.6, 186.7, 379.2],
+      "M3GNet": [418.3, 192.1, 516.7]
+    },
+    "CHGNet_LGPS_Ea_eV": 0.11097,
+    "CHGNet_LGPS_Ea_slope_SE_eV": 0.01664,
+    "Qi_AIMD_Ea_eV": 0.16985,
+    "Qi_AIMD_Ea_slope_SE_eV": 0.00958,
+    "M3GNet_LGPS_accepted": 0
+  },
+  "coverage_gaps": [
+    "Top-10% high-force atom errors: per-atom force predictions are not in the public snapshot",
+    "production NVE: only 50 fs pilot trajectories with no independent seeds",
+    "RDF uncertainty: one 134-frame curve per model, no independent seed/block RDF",
+    "Li/host MSD uncertainty: 90 overlapping time origins, not independent seeds",
+    "MACE Ea: only two >=2-seed common Qi temperatures (700/800 K); 650 K supplement excluded by protocol",
+    "M3GNet D/Ea: 0/18 LGPS accepted runs; structural review failure",
+    "single-cohort five-level ladder: static LiGePS, RDF CrySF and transport Qi are different LGPS cohorts"
+  ],
+  "artifacts": {
+    "report": "README.md",
+    "source": "SOURCE.md",
+    "results": "results/",
+    "figures": "figures/",
+    "scripts": "scripts/"
+  }
+}

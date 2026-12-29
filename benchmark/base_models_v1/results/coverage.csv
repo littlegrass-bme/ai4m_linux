@@ -1,0 +1,11 @@
+level,metric,models,sample,uncertainty,status
+I,Static force RMSE: all/Li/host,MACE/CHGNet/M3GNet,46 and 54 frames; 9 and 10 groups,95% group-bootstrap CI,available
+I,Static force Top-10% high-force atoms,MACE/CHGNet/M3GNet,not archived,not estimable,missing per-atom predictions; do not substitute frame-level metric
+II,MD success / structural QC,MACE/CHGNet/M3GNet,3 seeds per condition; 90 main + 9 supplement,Wilson 95% CI,available; M3GNet 0 accepted
+II,NVE stability,MACE/CHGNet/M3GNet,3 dt x 1 trajectory; 50 fs,OLS drift SE; no independent seeds,pilot only; not a production NVE gate
+III,650 K CrySF RDF Li-S/P-S/Ge-S,MACE/CHGNet/M3GNet,1 RDF curve per model; 134 frames,point estimates only; no CI,missing seed/window replicate RDF; no error bar
+IV,"Li MSD / direction D_c, D_perp",MACE/CHGNet,650: 3/2 seeds; 700: 3/3; 800: 3/2,seed range; n seeds,M3GNet has 0 accepted runs
+IV,Li vs host MSD,MACE/CHGNet/M3GNet,90 time origins; 1.32 ps,point estimates; not independent seeds,no block/bootstrap error bar archived
+V,D(T) vs Qi Zig_2 AIMD,MACE/CHGNet,n=1-3 seeds per temperature,seed range; reference +/- digitisation interval,M3GNet has no accepted D; MACE has 2>=2-seed temperatures
+V,Ea vs Qi AIMD,CHGNet only,5 temperatures,slope SE and reference SE,MACE insufficient common temperatures; M3GNet none
+cross,Single-cohort five-level chain,all,LiGePS static; CrySF RDF; Qi transport; beta MD,not applicable,levels use different LGPS structures/cohorts; not a single matched ladder
